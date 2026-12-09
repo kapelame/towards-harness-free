@@ -1,77 +1,132 @@
-# Towards Harness-Free: Empirical Capability Boundaries, Mechanistic Tax, and Verifiable RL Routing for Agent Harnesses
+# Towards Harness-Free: Capability Boundaries and Verifiable RL Routing for Agent Harnesses
 
-Empirical study and RL routing framework investigating the capability boundary between foundation models and agent harnesses on the full **89/89 Terminal-Bench 2.0 (`terminal-bench@2.0`)** benchmark (**1,112 deduplicated ablation trials** across 5 foundation models + **50 live end-to-end routed DeepSeek executions** = **1,162 total runs**).
+**NYU CSCI-GA 3033 (RL for Foundation Models) — Final Project**  
+**Author:** Xinyu Yang (`xy2537@nyu.edu`)
 
-- **Official NeurIPS LaTeX Paper (PDF & Source)**: [`paper/latex/main.pdf`](paper/latex/main.pdf) ([`main.tex`](paper/latex/main.tex), [`neurips_2025.sty`](paper/latex/neurips_2025.sty), [`references.bib`](paper/latex/references.bib) — Overleaf-ready!)
-- **Full Research Report (Markdown)**: [`FINAL_RESEARCH_REPORT.md`](FINAL_RESEARCH_REPORT.md)
-- **Full 1,112-Trial Statistical Breakdown**: [`runs/tb2_all89_deep_analysis.md`](runs/tb2_all89_deep_analysis.md)
+Empirical dissection and verifiable RL routing framework investigating the capability boundary between foundation models and agent harnesses across all **89/89 tasks of Terminal-Bench 2.0 (`terminal-bench@2.0`)**, spanning **1,112 deduplicated ablation trials** over five foundation models plus **50 live end-to-end routed DeepSeek executions** (**1,162 total runs**).
 
----
-
-## Headline Findings
-
-1. **18.0 pp Opposite-Sign Full-89 Phase Transition**: Removing identical 3 KB prompt rules (`L0_full → L2_no_prompt_rules`) boosts `DeepSeek-V4-Pro` by **+7.9 pp** (`44.9% → 52.8%`, Paired `+9/-2`, McNemar `p = 0.065`, `-54s` latency, `+10.0 pp` on `>30`-step long-horizon tasks) while degrading `DeepSeek-V4.1-Flash` by **-10.1 pp** (`61.8% → 51.7%`, `p = 0.093`). No single static harness is globally optimal.
-2. **86%+ Unused Schema Tax & Emergent Self-Scaffolding**: Frontier models invoke only **11.3%–13.9%** of 22 exposed tools under `L0_full` (`79.6%–86.4%` raw `bash`). Stripping specialized tools (`L4_shell_only`) triggers monotonic emergent shell self-scaffolding across all 5 models (up to `1.93×` on `Qwen3-Coder-30B-AWQ`).
-3. **The Irreducible Harness Floor is Transport Retry Plumbing**: Stripping retries (`maxRetries: 0` at `L5_near_free`) causes **44 unretried `dsh: TRANSPORT` crashes** on `V4.1-Flash` (`50.6% → 24.7%`) and **21** on `V4-Pro`—yet `V4-Pro` at `L5` still beats `L0_full` (`46.1%` vs. `44.9%`) at `-26%` tokens and `-30%` cost.
-4. **HarnessRouter (`SFT + Exact AA-GRPO`) Strict Pareto Dominance**: Across a strictly leak-free `54/10/25` task split (`N = 66` unseen pairs) and 5 router scales (`0.5B → 7B`), our champion **`Qwen3-4B SFT + Exact AA-GRPO`** achieves **66.7% pass rate** (`+7.6 pp` vs. `L0` & SFT, `+6.1 pp` vs. best static), **-20.4% tokens**, **-11.7% cost**, and **-16.7% wall-clock time**.
-5. **Real Live End-to-End DeepSeek Verification (Zero Simulation)**: Running Champion `Qwen3-4B AA-GRPO` live in front of `DeepSeek-V4-Pro` on 25 unseen test tasks delivers **strict live Pareto dominance on every metric**: **44.0% pass (`+4.0 pp`)**, **-15.6% tokens**, **-18.5% API cost**, and **-11.9% wall-clock time**.
-
-![HarnessRouter Architecture Pipeline](paper_figures/full89_final/fig0_architecture_pipeline.png)
-![The Harness-Free Phase Transition](paper_figures/full89_final/fig1_phase_transition.png)
-![Accuracy-Efficiency Pareto Frontier](paper_figures/full89_final/fig4_router_pareto.png)
-![Router Scaling Law & Live End-to-End Verification](paper_figures/full89_final/fig5_router_scaling_and_live.png)
+- **Final NeurIPS LaTeX Paper (8 pages + 1 page References):** [`paper/latex/main.pdf`](paper/latex/main.pdf) ([`main.tex`](paper/latex/main.tex), [`neurips_2025.sty`](paper/latex/neurips_2025.sty), [`references.bib`](paper/latex/references.bib))
+- **4-Minute Presentation Deck & Script:** [`presentation/towards_harness_free_slides.pdf`](presentation/towards_harness_free_slides.pdf) · [`presentation/SPEAKER_SCRIPT_4MIN_AND_QA.md`](presentation/SPEAKER_SCRIPT_4MIN_AND_QA.md)
+- **Full 1,112-Trial Statistical Breakdown:** [`runs/tb2_all89_deep_analysis.md`](runs/tb2_all89_deep_analysis.md)
 
 ---
 
-## Repository Structure
+## 1. Package Installation
 
-```text
-├── configs/
-│   ├── dsh/ablations/            # L0–L5 progressive & LOO_x surgical dsh harness overlays
-│   ├── dsh/providers.patch.yml   # Multi-provider & vLLM/Ollama routing config (env-var keys only)
-│   ├── models.yaml               # Model registry
-│   └── tb2_{all89,core20,rest69}.txt
-├── src/thf/
-│   ├── harbor_dsh_agent.py       # Harbor container agent adapter for DeepSeek Harness (dsh)
-│   ├── nyu_singularity_env.py    # Rootless Singularity/Harbor runtime for NYU HPC Cloud Bursting
-│   ├── deep_analysis.py          # Deduplicated statistical, McNemar, mechanistic, & Oracle analysis
-│   ├── trajectory_parser.py      # Tool utilization, schema tax, and emergent scaffolding metrics
-│   └── router/
-│       ├── dataset.py            # Strictly leak-free task-ID split builder
-│       ├── train_sft_rl_cuda.py  # CUDA A100 LoRA SFT + Exact All-Action Verifiable GRPO (AA-GRPO)
-│       └── eval_live_deepseek.py # Real live end-to-end routed DeepSeek cloud execution
-├── scripts/
-│   ├── run_harbor_sweep.py       # Multi-level Terminal-Bench 2.0 sweep runner
-│   └── render_final_neurips_figures.py
-├── nyu_hpc/                      # Slurm batch scripts for NYU HPC Cloud Bursting (A100 / L4 / CPU)
-├── router_exp/                   # 10-model dual-Pareto (λ=0.15 & λ=0.50) evaluation reports
-├── paper_figures/full89_final/   # Publication-grade PDF + 300-DPI PNG figures (Fig 1–5)
-├── paper/                        # NeurIPS-style Typst source & compiled PDF
-└── FINAL_RESEARCH_REPORT.md      # Full Markdown report
-```
-
-## Quickstart
+### Option A — Lightweight CPU Environment (Reproduce All Tables & Figures in <10s)
 
 ```bash
-# 1. Configure API keys (never committed)
-cp .env.example .env
-
-# 2. Verify dsh ablation patches
-bash scripts/verify_patches.sh
-
-# 3. Run Harbor sweep on Terminal-Bench 2.0
-python3 scripts/run_harbor_sweep.py \
-  --models deepseek-v4-pro \
-  --levels L0_full,L2_no_prompt_rules,L4_shell_only,L5_near_free \
-  --tasks-file configs/tb2_core20.txt
-
-# 4. Train HarnessRouter (LoRA SFT + Exact AA-GRPO on CUDA GPU)
-python3 -m thf.router.train_sft_rl_cuda \
-  --model Qwen/Qwen3-4B \
-  --data-dir router_exp/data_full89 \
-  --out-dir router_exp/accfirst_qwen3_4b
-
-# 5. Re-render all 5 publication figures & compile Typst PDF
-python3 scripts/render_final_neurips_figures.py
-typst compile --root . paper/towards_harness_free_paper.typ paper/towards_harness_free_paper.pdf
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+pip install -e .
 ```
+
+### Option B — Full GPU Training Environment (CUDA A100 for LoRA SFT + Exact `AA-GRPO`)
+
+```bash
+pip install torch>=2.4.0 transformers>=4.51.0 peft>=0.13.0 accelerate>=1.0.0 datasets>=3.0.0 bitsandbytes>=0.44.0
+```
+
+*(For full Terminal-Bench 2.0 containerized sweeps, also install `harbor` and DeepSeek Harness `dsh`, and configure API keys via `cp .env.example .env`.)*
+
+---
+
+## 2. Fast Reproduction of Reported Tables & Figures (<10 Seconds, Offline CPU)
+
+To verify every router scaling table (`Table 4`), live DeepSeek verification summary (`Table 5`), and regenerate all 6 vector PDF + 300-DPI PNG figures (`Fig 1–Fig 6`) directly from the bundled evaluation artifacts:
+
+```bash
+python3 scripts/reproduce_results.py
+```
+
+Expected output confirms:
+- Champion **`Qwen3-4B SFT + Exact AA-GRPO`** (`λ=0.15`): **66.7% pass rate** (`+7.6 pp` over `L0` & SFT), **0.5236 reward**, **748,621 avg tokens (`-20.4%`)**, **$3.84 cost (`-11.7%`)**, **292.7s avg time (`-16.7%`)**, **37.9% Oracle match**.
+- Real **Live `DeepSeek-V4-Pro`** (`N=25` unseen tasks): **44.0% pass (`+4.0 pp`)**, **895,463 tokens (`-15.6%`)**, **$2.8052 cost (`-18.5%`)**, **372.7s latency (`-11.9%`)**.
+- All 6 figures regenerated in `paper_figures/full89_final/fig{0..5}_*.{pdf,png}`.
+
+---
+
+## 3. Full End-to-End Reproduction (From Scratch on Cloud / NYU HPC)
+
+1. **Configure API keys** (never committed):
+   ```bash
+   cp .env.example .env
+   # Set DEEPSEEK_API_KEY in .env
+   bash scripts/verify_patches.sh
+   ```
+
+2. **Run Progressive & Leave-One-Out Terminal-Bench 2.0 Sweeps** (see [`nyu_hpc/`](nyu_hpc/) for Slurm scripts):
+   ```bash
+   python3 scripts/run_harbor_sweep.py \
+     --models deepseek-v4-pro,deepseek-v4.1-flash \
+     --levels L0_full,L2_no_prompt_rules,L4_shell_only,L5_near_free \
+     --tasks-file configs/tb2_all89.txt
+   ```
+
+3. **Run Deduplicated Statistical & Mechanistic Analysis** (generates `runs/tb2_all89_deep_analysis.md`):
+   ```bash
+   python3 -m thf.deep_analysis --runs-dir runs/ --out runs/tb2_all89_deep_analysis.md
+   ```
+
+4. **Build Strictly Leak-Free Task-ID Split (`54 train / 10 valid / 25 test`)**:
+   ```bash
+   python3 -m thf.router.dataset --runs-dir runs/ --out-dir router_exp/data_full89
+   ```
+
+5. **Train `HarnessRouter` (LoRA SFT + Exact All-Action Verifiable GRPO on CUDA GPU)**:
+   ```bash
+   # Accuracy-First regime (λ=0.15: 0.08 cost / 0.04 tok / 0.03 time)
+   python3 -m thf.router.train_sft_rl_cuda \
+     --model Qwen/Qwen3-4B \
+     --data-dir router_exp/data_full89 \
+     --out-dir router_exp/accfirst_qwen3_4b \
+     --lambda-cost 0.08 --lambda-tok 0.04 --lambda-time 0.03
+   ```
+
+6. **Run Real Live End-to-End DeepSeek Verification (`N=25` Unseen Tasks)**:
+   ```bash
+   python3 -m thf.router.eval_live_deepseek \
+     --decisions runs/live_routed_pro_qwen3_4b_aagrpo/routing_decisions.json \
+     --executor deepseek-v4-pro \
+     --out-dir runs/live_routed_pro_repro
+   ```
+
+7. **Compile NeurIPS LaTeX Paper**:
+   ```bash
+   cd paper/latex && tectonic main.tex   # or pdflatex main && bibtex main && pdflatex main && pdflatex main
+   ```
+
+---
+
+## 4. Repository Structure
+
+```text
+├── README.md                                 # Installation & reproduction guide
+├── requirements.txt / pyproject.toml         # Python dependencies & package metadata
+├── scripts/
+│   ├── reproduce_results.py                  # 1-command offline verification of tables & all 6 figures
+│   ├── render_pipeline_figure.py             # Generates Page-1 architecture diagram (Fig 1)
+│   ├── render_final_neurips_figures.py       # Generates empirical figures (Fig 2–Fig 6)
+│   ├── run_harbor_sweep.py                   # Multi-level Terminal-Bench 2.0 sweep runner
+│   └── verify_patches.sh                     # Validates dsh ablation overlays
+├── src/thf/
+│   ├── harbor_dsh_agent.py                   # Harbor container agent adapter for dsh
+│   ├── nyu_singularity_env.py                # Rootless Singularity/Harbor runtime for NYU HPC
+│   ├── deep_analysis.py                      # McNemar tests, mechanistic schema tax, & Oracle bounds
+│   ├── trajectory_parser.py                  # Tool utilization & emergent self-scaffolding metrics
+│   └── router/
+│       ├── dataset.py                        # Zero-leakage task-ID split builder
+│       ├── train_sft_rl_cuda.py              # CUDA LoRA SFT + Exact All-Action Verifiable GRPO
+│       └── eval_live_deepseek.py             # Real live end-to-end routed DeepSeek evaluation
+├── configs/                                  # L0–L5 & LOO dsh patches, model registry, 89 task IDs
+├── nyu_hpc/                                  # Slurm sbatch scripts for NYU HPC Cloud Bursting
+├── router_exp/                               # Verified 10-model dual-Pareto router evaluation outputs
+├── runs/                                     # Verified full-89 analysis + live DeepSeek JSON summaries
+├── paper_figures/full89_final/               # All 6 publication-grade PDF + PNG figures
+├── paper/latex/                              # Official 8-page NeurIPS LaTeX source & compiled PDF
+└── presentation/                             # 4-minute 16:9 slide deck + timed speaker script & Q&A
+```
+
+![HarnessRouter Architecture Pipeline](paper_figures/full89_final/fig0_architecture_pipeline.png)

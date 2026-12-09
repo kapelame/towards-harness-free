@@ -10,9 +10,9 @@ os.environ["MPLBACKEND"] = "Agg"
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/Users/kape/towards-harness-free")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "paper_figures" / "full89_final"
-ART_DIR = Path("/Users/kape/.gemini/antigravity-cli/brain/0143dd8a-6a0f-46a3-a199-f96cd2899c6c")
+ART_DIR = Path(os.environ.get("THF_EXTRA_FIG_DIR", "")) if os.environ.get("THF_EXTRA_FIG_DIR") else None
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -45,7 +45,8 @@ C_GRAY = "#666666"
 def save_fig(fig, stem: str) -> None:
     fig.savefig(OUT_DIR / f"{stem}.pdf")
     fig.savefig(OUT_DIR / f"{stem}.png")
-    fig.savefig(ART_DIR / f"{stem}.png")
+    if ART_DIR is not None and ART_DIR.exists():
+        fig.savefig(ART_DIR / f"{stem}.png")
     plt.close(fig)
     print(f"Saved {stem}.png & .pdf")
 

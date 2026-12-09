@@ -1,0 +1,14 @@
+# Core analysis & figure reproduction (lightweight, CPU-only, <10s)
+numpy>=1.26.0
+matplotlib>=3.8.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+scipy>=1.11.0
+
+# Optional: Router SFT + Exact AA-GRPO training on CUDA GPU (install via requirements-train.txt or below)
+# torch>=2.4.0
+# transformers>=4.51.0
+# peft>=0.13.0
+# accelerate>=1.0.0
+# datasets>=3.0.0
+# bitsandbytes>=0.44.0
