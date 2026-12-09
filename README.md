@@ -1,7 +1,7 @@
 # Towards Harness-Free: Capability Boundaries and Verifiable RL Routing for Agent Harnesses
 
 **NYU CSCI-GA 3033 (RL for Foundation Models) — Final Project**  
-**Author:** Xinyu Yang (`xy2537@nyu.edu`)
+**Author:** Xinkai Yuan (`xy2537@nyu.edu`)
 
 Empirical dissection and verifiable RL routing framework investigating the capability boundary between foundation models and agent harnesses across all **89/89 tasks of Terminal-Bench 2.0 (`terminal-bench@2.0`)**, spanning **1,112 deduplicated ablation trials** over five foundation models plus **50 live end-to-end routed DeepSeek executions** (**1,162 total runs**).
 

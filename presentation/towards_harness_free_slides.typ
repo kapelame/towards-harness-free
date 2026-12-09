@@ -11,7 +11,7 @@
       #set text(size: 9pt, fill: rgb("#64748b"))
       #line(length: 100%, stroke: 0.5pt + rgb("#e2e8f0"))
       #v(0.25em)
-      Towards Harness-Free: Verifiable RL Routing for Agent Harnesses · Xinyu Yang (NYU CSCI-GA 3033)
+      Towards Harness-Free: Verifiable RL Routing for Agent Harnesses · Xinkai Yuan (NYU CSCI-GA 3033)
       #h(1fr)
       #strong[#p / #n]
     ]
@@ -87,7 +87,7 @@
 
 #v(0.5in)
 #align(center)[
-  #text(size: 15pt, weight: "bold", fill: navy)[Xinyu Yang (`xy2537@nyu.edu`)] \
+  #text(size: 15pt, weight: "bold", fill: navy)[Xinkai Yuan (`xy2537@nyu.edu`)] \
   #text(size: 12pt, fill: slate)[Courant Institute of Mathematical Sciences, New York University · December 10, 2026] \
   #text(size: 11pt, fill: blue)[`github.com/kapelame/towards-harness-free`]
 ]
