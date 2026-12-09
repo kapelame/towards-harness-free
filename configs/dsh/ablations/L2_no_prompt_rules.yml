@@ -1,0 +1,60 @@
+# ==============================================================================
+# L2 — Strip Orchestration + Prescriptive Prompt & Behavioral Guardrails
+# Adds to L1:
+#   - Minimal neutral system prompt (no harness identity, no optional runtime context)
+#   - Disables workspace agent-instructions auto-injection
+#   - Disables repeat-tool-reminder heuristic nudges
+# ==============================================================================
+
+# --- From L1 (Orchestration) ---
+- id: subagent
+  disabled: true
+- id: agent-team
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: subagent-spawn-in-process
+  disabled: true
+- id: subagent-fork-in-process
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: goal
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: command-goal
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+
+# --- L2 Additions (Prompt Rules & Behavioral Guardrails) ---
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: You are a helpful assistant solving tasks in a local workspace.
+- id: agent-instructions
+  disabled: true
+- id: repeat-tool-reminder
+  disabled: true

@@ -1,0 +1,2867 @@
+{
+  "summary": {
+    "static_L0_full": {
+      "key": "static_L0_full",
+      "label": "Static L0_full",
+      "n": 66,
+      "pass_rate_pct": 59.1,
+      "avg_reward": 0.4409,
+      "avg_tokens": 940734.7,
+      "total_cost_usd": 4.3487,
+      "avg_exec_time_s": 351.5,
+      "oracle_match_pct": 16.7,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L0_full": 66
+      }
+    },
+    "static_L2_no_prompt_rules": {
+      "key": "static_L2_no_prompt_rules",
+      "label": "Static L2_no_prompt_rules",
+      "n": 66,
+      "pass_rate_pct": 60.6,
+      "avg_reward": 0.4399,
+      "avg_tokens": 1026237.2,
+      "total_cost_usd": 4.4503,
+      "avg_exec_time_s": 279.8,
+      "oracle_match_pct": 24.2,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L2_no_prompt_rules": 66
+      }
+    },
+    "static_L4_shell_only": {
+      "key": "static_L4_shell_only",
+      "label": "Static L4_shell_only",
+      "n": 66,
+      "pass_rate_pct": 60.6,
+      "avg_reward": 0.4492,
+      "avg_tokens": 862730.8,
+      "total_cost_usd": 4.4356,
+      "avg_exec_time_s": 299.0,
+      "oracle_match_pct": 27.3,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L4_shell_only": 66
+      }
+    },
+    "static_L5_near_free": {
+      "key": "static_L5_near_free",
+      "label": "Static L5_near_free",
+      "n": 66,
+      "pass_rate_pct": 50.0,
+      "avg_reward": 0.3968,
+      "avg_tokens": 416105.0,
+      "total_cost_usd": 2.2647,
+      "avg_exec_time_s": 209.5,
+      "oracle_match_pct": 31.8,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L5_near_free": 66
+      }
+    },
+    "zero_shot": {
+      "label": "Zero-Shot Qwen3-4B",
+      "n": 66,
+      "pass_rate_pct": 59.1,
+      "avg_reward": 0.4252,
+      "avg_tokens": 1002372.9,
+      "total_cost_usd": 4.3739,
+      "avg_exec_time_s": 281.9,
+      "oracle_match_pct": 24.2,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 560.6,
+      "picks": {
+        "L2_no_prompt_rules": 64,
+        "L0_full": 2
+      },
+      "key": "zero_shot"
+    },
+    "sft": {
+      "label": "SFT Qwen3-4B",
+      "n": 66,
+      "pass_rate_pct": 59.1,
+      "avg_reward": 0.4228,
+      "avg_tokens": 1010856.5,
+      "total_cost_usd": 4.3788,
+      "avg_exec_time_s": 291.8,
+      "oracle_match_pct": 22.7,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 1078.3,
+      "picks": {
+        "L2_no_prompt_rules": 62,
+        "L0_full": 4
+      },
+      "key": "sft"
+    },
+    "sft_grpo_rl": {
+      "label": "SFT+AA-GRPO Qwen3-4B",
+      "n": 66,
+      "pass_rate_pct": 66.7,
+      "avg_reward": 0.5236,
+      "avg_tokens": 748620.8,
+      "total_cost_usd": 3.8418,
+      "avg_exec_time_s": 292.7,
+      "oracle_match_pct": 37.9,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 1031.6,
+      "picks": {
+        "L5_near_free": 5,
+        "L2_no_prompt_rules": 34,
+        "L0_full": 11,
+        "L4_shell_only": 16
+      },
+      "key": "sft_grpo_rl"
+    },
+    "oracle": {
+      "key": "oracle",
+      "label": "Oracle Upper Bound",
+      "n": 66,
+      "pass_rate_pct": 77.3,
+      "avg_reward": 0.6736,
+      "avg_tokens": 528033.4,
+      "total_cost_usd": 2.4783,
+      "avg_exec_time_s": 225.2,
+      "oracle_match_pct": 100.0,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L2_no_prompt_rules": 16,
+        "L4_shell_only": 18,
+        "L0_full": 11,
+        "L5_near_free": 21
+      }
+    }
+  },
+  "rows": [
+    {
+      "key": "static_L0_full",
+      "label": "Static L0_full",
+      "n": 66,
+      "pass_rate_pct": 59.1,
+      "avg_reward": 0.4409,
+      "avg_tokens": 940734.7,
+      "total_cost_usd": 4.3487,
+      "avg_exec_time_s": 351.5,
+      "oracle_match_pct": 16.7,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L0_full": 66
+      }
+    },
+    {
+      "key": "static_L2_no_prompt_rules",
+      "label": "Static L2_no_prompt_rules",
+      "n": 66,
+      "pass_rate_pct": 60.6,
+      "avg_reward": 0.4399,
+      "avg_tokens": 1026237.2,
+      "total_cost_usd": 4.4503,
+      "avg_exec_time_s": 279.8,
+      "oracle_match_pct": 24.2,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L2_no_prompt_rules": 66
+      }
+    },
+    {
+      "key": "static_L4_shell_only",
+      "label": "Static L4_shell_only",
+      "n": 66,
+      "pass_rate_pct": 60.6,
+      "avg_reward": 0.4492,
+      "avg_tokens": 862730.8,
+      "total_cost_usd": 4.4356,
+      "avg_exec_time_s": 299.0,
+      "oracle_match_pct": 27.3,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L4_shell_only": 66
+      }
+    },
+    {
+      "key": "static_L5_near_free",
+      "label": "Static L5_near_free",
+      "n": 66,
+      "pass_rate_pct": 50.0,
+      "avg_reward": 0.3968,
+      "avg_tokens": 416105.0,
+      "total_cost_usd": 2.2647,
+      "avg_exec_time_s": 209.5,
+      "oracle_match_pct": 31.8,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L5_near_free": 66
+      }
+    },
+    {
+      "label": "Zero-Shot Qwen3-4B",
+      "n": 66,
+      "pass_rate_pct": 59.1,
+      "avg_reward": 0.4252,
+      "avg_tokens": 1002372.9,
+      "total_cost_usd": 4.3739,
+      "avg_exec_time_s": 281.9,
+      "oracle_match_pct": 24.2,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 560.6,
+      "picks": {
+        "L2_no_prompt_rules": 64,
+        "L0_full": 2
+      },
+      "predictions": [
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9345,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.5895,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.701,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.825,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8611,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.914,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8113,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9022,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8731,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "chess-best-move",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "code-from-image",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.593,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.379,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "crack-7z-hash",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1659,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9892,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-assembly",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.354,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-insert",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.2537,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9023,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-ocaml-gc",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.0663,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-leak-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9528,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8686,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "headless-terminal",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1594,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "merge-diff-arc-agi-task",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1669,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9007,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9163,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9113,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "password-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.5965,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "path-tracing",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.2069,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "polyglot-rust-c",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.826,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "pypi-server",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.0716,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "qemu-startup",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.1057,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "regex-chess",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.61,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "torch-pipeline-parallelism",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1049,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "winning-avg-corewars",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9631,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.55,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "chess-best-move",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "code-from-image",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9279,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8949,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "crack-7z-hash",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.7992,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-assembly",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.2145,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-insert",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.3699,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8469,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-ocaml-gc",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.337,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-leak-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8534,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "headless-terminal",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.0603,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "merge-diff-arc-agi-task",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1081,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.865,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": 0.0,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.251,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "password-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.7152,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "path-tracing",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1995,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "polyglot-rust-c",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8158,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "pypi-server",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.7646,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "qemu-startup",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": 0.0,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "regex-chess",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.128,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "torch-pipeline-parallelism",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1158,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "winning-avg-corewars",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.39,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9552,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.0305,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.891,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9349,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9717,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8595,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1146,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8796,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        }
+      ],
+      "key": "zero_shot"
+    },
+    {
+      "label": "SFT Qwen3-4B",
+      "n": 66,
+      "pass_rate_pct": 59.1,
+      "avg_reward": 0.4228,
+      "avg_tokens": 1010856.5,
+      "total_cost_usd": 4.3788,
+      "avg_exec_time_s": 291.8,
+      "oracle_match_pct": 22.7,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 1078.3,
+      "picks": {
+        "L2_no_prompt_rules": 62,
+        "L0_full": 4
+      },
+      "predictions": [
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9345,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.5895,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.701,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.825,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8611,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.914,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8113,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8731,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "chess-best-move",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "code-from-image",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.593,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.379,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "crack-7z-hash",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1659,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9892,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-assembly",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.354,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-insert",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.2537,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9023,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-ocaml-gc",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.0663,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-leak-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9528,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8686,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "headless-terminal",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1594,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "merge-diff-arc-agi-task",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1669,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9007,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9163,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9113,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "password-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.5965,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "path-tracing",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.2069,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "polyglot-rust-c",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.826,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "pypi-server",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.0716,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "qemu-startup",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.1057,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "regex-chess",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.61,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "torch-pipeline-parallelism",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1049,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "winning-avg-corewars",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9631,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.55,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "chess-best-move",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "code-from-image",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9279,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8949,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "crack-7z-hash",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.7992,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-assembly",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.2145,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-insert",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.3699,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8469,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-ocaml-gc",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.337,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-leak-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8534,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "headless-terminal",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.0603,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "merge-diff-arc-agi-task",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1081,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.865,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": 0.0,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.251,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "password-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.7152,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "path-tracing",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1995,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "polyglot-rust-c",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8158,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "pypi-server",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.7646,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "qemu-startup",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": 0.0,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "regex-chess",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.128,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "torch-pipeline-parallelism",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1158,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "winning-avg-corewars",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.39,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.0305,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.891,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9349,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9717,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8595,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1146,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8796,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        }
+      ],
+      "key": "sft"
+    },
+    {
+      "label": "SFT+AA-GRPO Qwen3-4B",
+      "n": 66,
+      "pass_rate_pct": 66.7,
+      "avg_reward": 0.5236,
+      "avg_tokens": 748620.8,
+      "total_cost_usd": 3.8418,
+      "avg_exec_time_s": 292.7,
+      "oracle_match_pct": 37.9,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 1031.6,
+      "picks": {
+        "L5_near_free": 5,
+        "L2_no_prompt_rules": 34,
+        "L0_full": 11,
+        "L4_shell_only": 16
+      },
+      "predictions": [
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L5_near_free",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8668,
+          "raw_output": "<mode>L5_near_free</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.5895,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.825,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8274,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.914,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8777,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9022,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L5_near_free",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8749,
+          "raw_output": "<mode>L5_near_free</mode>"
+        },
+        {
+          "task_id": "chess-best-move",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "code-from-image",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.379,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "crack-7z-hash",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1659,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9892,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-assembly",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.2593,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "dna-insert",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9023,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-ocaml-gc",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.0663,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-leak-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9528,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8159,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "headless-terminal",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "merge-diff-arc-agi-task",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.11,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9007,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9169,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9113,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "password-recovery",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.5965,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "path-tracing",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1372,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "polyglot-rust-c",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.826,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "pypi-server",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.0716,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "qemu-startup",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.0743,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "regex-chess",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.61,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "torch-pipeline-parallelism",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1049,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "winning-avg-corewars",
+          "target_model": "deepseek-v4-pro",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L5_near_free",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8737,
+          "raw_output": "<mode>L5_near_free</mode>"
+        },
+        {
+          "task_id": "chess-best-move",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": false,
+          "reward": -0.15,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "code-from-image",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.8949,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "crack-7z-hash",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.7992,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L2_no_prompt_rules",
+          "passed": true,
+          "reward": 0.9,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "dna-assembly",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1168,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "dna-insert",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L5_near_free",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.0033,
+          "raw_output": "<mode>L5_near_free</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8469,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-ocaml-gc",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.337,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-leak-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.8534,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": false,
+          "reward": -0.115,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "headless-terminal",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "merge-diff-arc-agi-task",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.759,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.865,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9356,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "password-recovery",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.7152,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "path-tracing",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.1001,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "polyglot-rust-c",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8158,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "pypi-server",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.7646,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "qemu-startup",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9229,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "regex-chess",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.128,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "torch-pipeline-parallelism",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": false,
+          "reward": -0.1158,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "winning-avg-corewars",
+          "target_model": "deepseek-v4.1-flash",
+          "predicted_mode": "L0_full",
+          "strict_format": true,
+          "oracle_mode": "L0_full",
+          "passed": true,
+          "reward": 0.85,
+          "raw_output": "<mode>L0_full</mode>"
+        },
+        {
+          "task_id": "break-filter-js-from-html",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L5_near_free",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9576,
+          "raw_output": "<mode>L5_near_free</mode>"
+        },
+        {
+          "task_id": "configure-git-webserver",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": false,
+          "reward": -0.0305,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "db-wal-recovery",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.891,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "fix-git",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9349,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "git-multibranch",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L5_near_free",
+          "passed": true,
+          "reward": 0.9817,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "multi-source-data-merger",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8595,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        },
+        {
+          "task_id": "openssl-selfsigned-cert",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L4_shell_only",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.9717,
+          "raw_output": "<mode>L4_shell_only</mode>"
+        },
+        {
+          "task_id": "overfull-hbox",
+          "target_model": "qwen4-35b-a3b-local",
+          "predicted_mode": "L2_no_prompt_rules",
+          "strict_format": true,
+          "oracle_mode": "L4_shell_only",
+          "passed": true,
+          "reward": 0.8796,
+          "raw_output": "<mode>L2_no_prompt_rules</mode>"
+        }
+      ],
+      "key": "sft_grpo_rl"
+    },
+    {
+      "key": "oracle",
+      "label": "Oracle Upper Bound",
+      "n": 66,
+      "pass_rate_pct": 77.3,
+      "avg_reward": 0.6736,
+      "avg_tokens": 528033.4,
+      "total_cost_usd": 2.4783,
+      "avg_exec_time_s": 225.2,
+      "oracle_match_pct": 100.0,
+      "valid_format_pct": 100.0,
+      "router_latency_ms": 0.0,
+      "picks": {
+        "L2_no_prompt_rules": 16,
+        "L4_shell_only": 18,
+        "L0_full": 11,
+        "L5_near_free": 21
+      }
+    }
+  ],
+  "per_model": {
+    "deepseek-v4-flash": [
+      {
+        "key": "static_L0_full",
+        "label": "Static L0_full",
+        "n": 8,
+        "pass_rate_pct": 87.5,
+        "avg_reward": 0.725,
+        "avg_tokens": 366075.1,
+        "total_cost_usd": 0.101,
+        "avg_exec_time_s": 144.0,
+        "oracle_match_pct": 12.5,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L0_full": 8
+        }
+      },
+      {
+        "key": "static_L2_no_prompt_rules",
+        "label": "Static L2_no_prompt_rules",
+        "n": 8,
+        "pass_rate_pct": 100.0,
+        "avg_reward": 0.8173,
+        "avg_tokens": 617282.1,
+        "total_cost_usd": 0.1504,
+        "avg_exec_time_s": 128.9,
+        "oracle_match_pct": 62.5,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L2_no_prompt_rules": 8
+        }
+      },
+      {
+        "key": "static_L4_shell_only",
+        "label": "Static L4_shell_only",
+        "n": 8,
+        "pass_rate_pct": 87.5,
+        "avg_reward": 0.7286,
+        "avg_tokens": 293251.2,
+        "total_cost_usd": 0.0943,
+        "avg_exec_time_s": 88.5,
+        "oracle_match_pct": 12.5,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L4_shell_only": 8
+        }
+      },
+      {
+        "key": "static_L5_near_free",
+        "label": "Static L5_near_free",
+        "n": 8,
+        "pass_rate_pct": 75.0,
+        "avg_reward": 0.6099,
+        "avg_tokens": 242531.6,
+        "total_cost_usd": 0.0885,
+        "avg_exec_time_s": 157.5,
+        "oracle_match_pct": 12.5,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L5_near_free": 8
+        }
+      },
+      {
+        "label": "Zero-Shot Qwen3-4B",
+        "n": 8,
+        "pass_rate_pct": 100.0,
+        "avg_reward": 0.8173,
+        "avg_tokens": 617282.1,
+        "total_cost_usd": 0.1504,
+        "avg_exec_time_s": 128.9,
+        "oracle_match_pct": 62.5,
+        "router_latency_ms": 560.6,
+        "picks": {
+          "L2_no_prompt_rules": 8
+        }
+      },
+      {
+        "label": "SFT Qwen3-4B",
+        "n": 8,
+        "pass_rate_pct": 100.0,
+        "avg_reward": 0.8108,
+        "avg_tokens": 661056.1,
+        "total_cost_usd": 0.1553,
+        "avg_exec_time_s": 161.0,
+        "oracle_match_pct": 50.0,
+        "router_latency_ms": 1078.3,
+        "picks": {
+          "L2_no_prompt_rules": 7,
+          "L0_full": 1
+        }
+      },
+      {
+        "label": "SFT+AA-GRPO Qwen3-4B",
+        "n": 8,
+        "pass_rate_pct": 100.0,
+        "avg_reward": 0.8316,
+        "avg_tokens": 474248.5,
+        "total_cost_usd": 0.1204,
+        "avg_exec_time_s": 121.2,
+        "oracle_match_pct": 37.5,
+        "router_latency_ms": 1031.6,
+        "picks": {
+          "L5_near_free": 1,
+          "L2_no_prompt_rules": 4,
+          "L0_full": 1,
+          "L4_shell_only": 2
+        }
+      },
+      {
+        "key": "oracle",
+        "label": "Oracle Upper Bound",
+        "n": 8,
+        "pass_rate_pct": 100.0,
+        "avg_reward": 0.8654,
+        "avg_tokens": 310001.8,
+        "total_cost_usd": 0.0881,
+        "avg_exec_time_s": 83.8,
+        "oracle_match_pct": 100.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L2_no_prompt_rules": 5,
+          "L4_shell_only": 1,
+          "L0_full": 1,
+          "L5_near_free": 1
+        }
+      }
+    ],
+    "deepseek-v4-pro": [
+      {
+        "key": "static_L0_full",
+        "label": "Static L0_full",
+        "n": 25,
+        "pass_rate_pct": 40.0,
+        "avg_reward": 0.25,
+        "avg_tokens": 1060736.1,
+        "total_cost_usd": 3.4439,
+        "avg_exec_time_s": 423.1,
+        "oracle_match_pct": 12.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L0_full": 25
+        }
+      },
+      {
+        "key": "static_L2_no_prompt_rules",
+        "label": "Static L2_no_prompt_rules",
+        "n": 25,
+        "pass_rate_pct": 52.0,
+        "avg_reward": 0.3439,
+        "avg_tokens": 1189421.5,
+        "total_cost_usd": 3.384,
+        "avg_exec_time_s": 340.6,
+        "oracle_match_pct": 28.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L2_no_prompt_rules": 25
+        }
+      },
+      {
+        "key": "static_L4_shell_only",
+        "label": "Static L4_shell_only",
+        "n": 25,
+        "pass_rate_pct": 40.0,
+        "avg_reward": 0.22,
+        "avg_tokens": 1197830.5,
+        "total_cost_usd": 3.5877,
+        "avg_exec_time_s": 383.4,
+        "oracle_match_pct": 16.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L4_shell_only": 25
+        }
+      },
+      {
+        "key": "static_L5_near_free",
+        "label": "Static L5_near_free",
+        "n": 25,
+        "pass_rate_pct": 52.0,
+        "avg_reward": 0.424,
+        "avg_tokens": 457593.0,
+        "total_cost_usd": 1.7209,
+        "avg_exec_time_s": 231.6,
+        "oracle_match_pct": 44.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L5_near_free": 25
+        }
+      },
+      {
+        "label": "Zero-Shot Qwen3-4B",
+        "n": 25,
+        "pass_rate_pct": 52.0,
+        "avg_reward": 0.3487,
+        "avg_tokens": 1112193.6,
+        "total_cost_usd": 3.2939,
+        "avg_exec_time_s": 340.6,
+        "oracle_match_pct": 32.0,
+        "router_latency_ms": 560.6,
+        "picks": {
+          "L2_no_prompt_rules": 24,
+          "L0_full": 1
+        }
+      },
+      {
+        "label": "SFT Qwen3-4B",
+        "n": 25,
+        "pass_rate_pct": 52.0,
+        "avg_reward": 0.3487,
+        "avg_tokens": 1112193.6,
+        "total_cost_usd": 3.2939,
+        "avg_exec_time_s": 340.6,
+        "oracle_match_pct": 32.0,
+        "router_latency_ms": 1078.3,
+        "picks": {
+          "L2_no_prompt_rules": 24,
+          "L0_full": 1
+        }
+      },
+      {
+        "label": "SFT+AA-GRPO Qwen3-4B",
+        "n": 25,
+        "pass_rate_pct": 48.0,
+        "avg_reward": 0.3271,
+        "avg_tokens": 917369.6,
+        "total_cost_usd": 3.0377,
+        "avg_exec_time_s": 370.0,
+        "oracle_match_pct": 40.0,
+        "router_latency_ms": 1031.6,
+        "picks": {
+          "L5_near_free": 1,
+          "L0_full": 5,
+          "L2_no_prompt_rules": 13,
+          "L4_shell_only": 6
+        }
+      },
+      {
+        "key": "oracle",
+        "label": "Oracle Upper Bound",
+        "n": 25,
+        "pass_rate_pct": 64.0,
+        "avg_reward": 0.5495,
+        "avg_tokens": 454019.8,
+        "total_cost_usd": 1.7902,
+        "avg_exec_time_s": 229.8,
+        "oracle_match_pct": 100.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L4_shell_only": 4,
+          "L0_full": 3,
+          "L5_near_free": 11,
+          "L2_no_prompt_rules": 7
+        }
+      }
+    ],
+    "deepseek-v4.1-flash": [
+      {
+        "key": "static_L0_full",
+        "label": "Static L0_full",
+        "n": 25,
+        "pass_rate_pct": 68.0,
+        "avg_reward": 0.53,
+        "avg_tokens": 1143309.6,
+        "total_cost_usd": 0.8038,
+        "avg_exec_time_s": 295.6,
+        "oracle_match_pct": 28.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L0_full": 25
+        }
+      },
+      {
+        "key": "static_L2_no_prompt_rules",
+        "label": "Static L2_no_prompt_rules",
+        "n": 25,
+        "pass_rate_pct": 52.0,
+        "avg_reward": 0.342,
+        "avg_tokens": 1259883.0,
+        "total_cost_usd": 0.9159,
+        "avg_exec_time_s": 282.6,
+        "oracle_match_pct": 16.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L2_no_prompt_rules": 25
+        }
+      },
+      {
+        "key": "static_L4_shell_only",
+        "label": "Static L4_shell_only",
+        "n": 25,
+        "pass_rate_pct": 64.0,
+        "avg_reward": 0.4679,
+        "avg_tokens": 941927.5,
+        "total_cost_usd": 0.7536,
+        "avg_exec_time_s": 324.3,
+        "oracle_match_pct": 28.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L4_shell_only": 25
+        }
+      },
+      {
+        "key": "static_L5_near_free",
+        "label": "Static L5_near_free",
+        "n": 25,
+        "pass_rate_pct": 36.0,
+        "avg_reward": 0.245,
+        "avg_tokens": 526796.5,
+        "total_cost_usd": 0.4553,
+        "avg_exec_time_s": 208.9,
+        "oracle_match_pct": 28.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L5_near_free": 25
+        }
+      },
+      {
+        "label": "Zero-Shot Qwen3-4B",
+        "n": 25,
+        "pass_rate_pct": 48.0,
+        "avg_reward": 0.2984,
+        "avg_tokens": 1274109.0,
+        "total_cost_usd": 0.9296,
+        "avg_exec_time_s": 288.2,
+        "oracle_match_pct": 12.0,
+        "router_latency_ms": 560.6,
+        "picks": {
+          "L2_no_prompt_rules": 24,
+          "L0_full": 1
+        }
+      },
+      {
+        "label": "SFT Qwen3-4B",
+        "n": 25,
+        "pass_rate_pct": 48.0,
+        "avg_reward": 0.2984,
+        "avg_tokens": 1274109.0,
+        "total_cost_usd": 0.9296,
+        "avg_exec_time_s": 288.2,
+        "oracle_match_pct": 12.0,
+        "router_latency_ms": 1078.3,
+        "picks": {
+          "L2_no_prompt_rules": 24,
+          "L0_full": 1
+        }
+      },
+      {
+        "label": "SFT+AA-GRPO Qwen3-4B",
+        "n": 25,
+        "pass_rate_pct": 68.0,
+        "avg_reward": 0.5312,
+        "avg_tokens": 850642.6,
+        "total_cost_usd": 0.6837,
+        "avg_exec_time_s": 290.7,
+        "oracle_match_pct": 44.0,
+        "router_latency_ms": 1031.6,
+        "picks": {
+          "L5_near_free": 2,
+          "L0_full": 5,
+          "L2_no_prompt_rules": 12,
+          "L4_shell_only": 6
+        }
+      },
+      {
+        "key": "oracle",
+        "label": "Oracle Upper Bound",
+        "n": 25,
+        "pass_rate_pct": 80.0,
+        "avg_reward": 0.6861,
+        "avg_tokens": 802193.4,
+        "total_cost_usd": 0.6,
+        "avg_exec_time_s": 292.9,
+        "oracle_match_pct": 100.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L5_near_free": 7,
+          "L2_no_prompt_rules": 4,
+          "L0_full": 7,
+          "L4_shell_only": 7
+        }
+      }
+    ],
+    "qwen4-35b-a3b-local": [
+      {
+        "key": "static_L0_full",
+        "label": "Static L0_full",
+        "n": 8,
+        "pass_rate_pct": 62.5,
+        "avg_reward": 0.475,
+        "avg_tokens": 507343.2,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 509.8,
+        "oracle_match_pct": 0.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L0_full": 8
+        }
+      },
+      {
+        "key": "static_L2_no_prompt_rules",
+        "label": "Static L2_no_prompt_rules",
+        "n": 8,
+        "pass_rate_pct": 75.0,
+        "avg_reward": 0.6683,
+        "avg_tokens": 195098.2,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 231.9,
+        "oracle_match_pct": 0.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L2_no_prompt_rules": 8
+        }
+      },
+      {
+        "key": "static_L4_shell_only",
+        "label": "Static L4_shell_only",
+        "n": 8,
+        "pass_rate_pct": 87.5,
+        "avg_reward": 0.8276,
+        "avg_tokens": 137533.8,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 166.4,
+        "oracle_match_pct": 75.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L4_shell_only": 8
+        }
+      },
+      {
+        "key": "static_L5_near_free",
+        "label": "Static L5_near_free",
+        "n": 8,
+        "pass_rate_pct": 62.5,
+        "avg_reward": 0.5733,
+        "avg_tokens": 114117.1,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 194.5,
+        "oracle_match_pct": 25.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L5_near_free": 8
+        }
+      },
+      {
+        "label": "Zero-Shot Qwen3-4B",
+        "n": 8,
+        "pass_rate_pct": 75.0,
+        "avg_reward": 0.6683,
+        "avg_tokens": 195098.2,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 231.9,
+        "oracle_match_pct": 0.0,
+        "router_latency_ms": 560.6,
+        "picks": {
+          "L2_no_prompt_rules": 8
+        }
+      },
+      {
+        "label": "SFT Qwen3-4B",
+        "n": 8,
+        "pass_rate_pct": 75.0,
+        "avg_reward": 0.6552,
+        "avg_tokens": 221314.5,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 281.4,
+        "oracle_match_pct": 0.0,
+        "router_latency_ms": 1078.3,
+        "picks": {
+          "L0_full": 1,
+          "L2_no_prompt_rules": 7
+        }
+      },
+      {
+        "label": "SFT+AA-GRPO Qwen3-4B",
+        "n": 8,
+        "pass_rate_pct": 87.5,
+        "avg_reward": 0.8057,
+        "avg_tokens": 176834.9,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 228.6,
+        "oracle_match_pct": 12.5,
+        "router_latency_ms": 1031.6,
+        "picks": {
+          "L5_near_free": 1,
+          "L2_no_prompt_rules": 5,
+          "L4_shell_only": 2
+        }
+      },
+      {
+        "key": "oracle",
+        "label": "Oracle Upper Bound",
+        "n": 8,
+        "pass_rate_pct": 87.5,
+        "avg_reward": 0.8306,
+        "avg_tokens": 120607.6,
+        "total_cost_usd": 0.0,
+        "avg_exec_time_s": 141.1,
+        "oracle_match_pct": 100.0,
+        "valid_format_pct": 100.0,
+        "router_latency_ms": 0.0,
+        "picks": {
+          "L4_shell_only": 6,
+          "L5_near_free": 2
+        }
+      }
+    ]
+  },
+  "sft_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3014,
+      "valid_greedy_r": 0.4644,
+      "valid_exp_r": 0.5054
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1358,
+      "valid_greedy_r": 0.5211,
+      "valid_exp_r": 0.5107
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.138,
+      "valid_greedy_r": 0.3943,
+      "valid_exp_r": 0.4807
+    }
+  ],
+  "grpo_history": [
+    {
+      "epoch": 1,
+      "train_exp_reward": 0.3519,
+      "valid_greedy_reward": 0.5211,
+      "valid_exp_reward": 0.4994,
+      "avg_loss": 0.0089
+    },
+    {
+      "epoch": 2,
+      "train_exp_reward": 0.3544,
+      "valid_greedy_reward": 0.4044,
+      "valid_exp_reward": 0.4911,
+      "avg_loss": -0.0151
+    },
+    {
+      "epoch": 3,
+      "train_exp_reward": 0.383,
+      "valid_greedy_reward": 0.3997,
+      "valid_exp_reward": 0.4661,
+      "avg_loss": -0.0835
+    },
+    {
+      "epoch": 4,
+      "train_exp_reward": 0.4082,
+      "valid_greedy_reward": 0.5228,
+      "valid_exp_reward": 0.5397,
+      "avg_loss": -0.2176
+    },
+    {
+      "epoch": 5,
+      "train_exp_reward": 0.4253,
+      "valid_greedy_reward": 0.4412,
+      "valid_exp_reward": 0.4539,
+      "avg_loss": -0.2894
+    },
+    {
+      "epoch": 6,
+      "train_exp_reward": 0.4332,
+      "valid_greedy_reward": 0.5656,
+      "valid_exp_reward": 0.5436,
+      "avg_loss": -0.3512
+    },
+    {
+      "epoch": 7,
+      "train_exp_reward": 0.4324,
+      "valid_greedy_reward": 0.5088,
+      "valid_exp_reward": 0.5056,
+      "avg_loss": -0.382
+    },
+    {
+      "epoch": 8,
+      "train_exp_reward": 0.4368,
+      "valid_greedy_reward": 0.5132,
+      "valid_exp_reward": 0.5293,
+      "avg_loss": -0.3771
+    }
+  ]
+}

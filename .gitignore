@@ -1,0 +1,31 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+.dsh_homes/
+.DS_Store
+
+# Python & caches
+.venv/
+.venv-router/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Large bundles, datasets, and model checkpoints
+*.tar.gz
+*.tgz
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+datasets/
+router_exp/pilot_v*/
+
+# Raw run logs (keep verified final summaries & live routed JSONs!)
+runs/*
+!runs/tb2_all89_deep_analysis.md
+!runs/live_routed_pro_qwen3_4b_aagrpo/
+!runs/live_routed_v41flash_qwen3_4b_aagrpo/

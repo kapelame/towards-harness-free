@@ -1,0 +1,10 @@
+# LOO: Remove ONLY Prompt Rules & Behavioral Guardrails from L0
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: You are a helpful assistant solving tasks in a local workspace.
+- id: agent-instructions
+  disabled: true
+- id: repeat-tool-reminder
+  disabled: true

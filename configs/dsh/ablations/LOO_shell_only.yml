@@ -1,0 +1,9 @@
+# LOO: Remove ONLY Specialized File/Search Tools from L0 (keep bash + orchestration + memory + prompt)
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-working-directory
+  disabled: true

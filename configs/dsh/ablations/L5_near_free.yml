@@ -1,0 +1,91 @@
+# ==============================================================================
+# L5 — Near Harness-Free (Theoretical Floor)
+# Adds to L4:
+#   - Empty/zero-guidance system persona
+#   - Disables tool-call timeout policy wrapper & LLM retry scaffolding
+#   - Disables token-meter feedback middleware (if non-required)
+# Keeps ONLY the irreducible execution kernel: LLM <-> bash I/O loop.
+# ==============================================================================
+
+# --- From L1 (Orchestration) ---
+- id: subagent
+  disabled: true
+- id: agent-team
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: subagent-spawn-in-process
+  disabled: true
+- id: subagent-fork-in-process
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: goal
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: command-goal
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+
+# --- From L2 (Prompt Rules & Behavioral Guardrails) ---
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: ''
+- id: agent-instructions
+  disabled: true
+- id: repeat-tool-reminder
+  disabled: true
+
+# --- From L3 (Memory & Context Management) ---
+- id: compaction-basic
+  disabled: true
+- id: command-compact
+  disabled: true
+- id: tool-result-pruner
+  disabled: true
+- id: spill-policy
+  disabled: true
+- id: session-checkpoint-policy
+  disabled: true
+- id: image-offload
+  disabled: true
+
+# --- From L4 (Specialized Tool Abstractions) ---
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+
+# --- L5 Additions (Resilience / Guardrail Wrappers) ---
+- id: timeout-policy
+  disabled: true
+- id: llm-retry
+  disabled: true

@@ -1,0 +1,50 @@
+# ==============================================================================
+# Shared Experiment Base Overlay (applied to EVERY ablation level L0-L5 & LOO)
+# Ensures scientific hygiene across all runs:
+#   - Disables telemetry / remote session-log upload
+#   - Disables hidden auxiliary LLM calls (session-title-llm)
+#   - Disables web search/fetch for offline deterministic benchmarks
+#   - Uncompressed JSONL session logs for lossless trajectory parsing
+#   - Model & provider injected via THF_PROVIDER / THF_MODEL env vars
+# ==============================================================================
+
+- id: session-telemetry-otel
+  disabled: true
+
+- id: session-log-deepseek
+  disabled: true
+
+- id: session-title-llm
+  disabled: true
+
+- id: tool-web
+  disabled: true
+
+- id: web-search-deepseek
+  disabled: true
+
+- id: web-deepseek-api
+  disabled: true
+
+- id: web-fetch-http
+  disabled: true
+
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+
+- id: bash-sandbox
+  config:
+    timeoutMs: 120000
+
+- id: credentials
+  disabled: false
+  config:
+    path: !!js process.env.THF_CREDENTIALS_PATH || (process.env.HOME + '/.dsh/.credentials.yaml')
+    watch: false
+
+- id: agent-default-model
+  config:
+    provider: !!js process.env.THF_PROVIDER || 'deepseek-official'
+    model: !!js process.env.THF_MODEL || 'deepseek-v4-flash'

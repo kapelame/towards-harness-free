@@ -1,0 +1,166 @@
+# ==============================================================================
+# Multi-Provider Routing Overlay for dsh (All 6 Model Families + OpenRouter)
+# Secrets are NEVER stored here:
+#   - API keys resolve from /Users/kape/towards-harness-free/.env via apiKeyEnv
+#   - OAuth grants (e.g. openai-codex via `dsh web`) resolve from ~/.dsh/.credentials.yaml
+# ==============================================================================
+
+- id: llm-deepseek
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    defaultContextWindow: 1000000
+
+- id: llm-pi-ai
+  config:
+    providers:
+      # 2. Anthropic / Claude (API key or proxy)
+      anthropic-custom:
+        displayName: Anthropic (Claude)
+        api: anthropic-messages
+        apiKeyEnv: ANTHROPIC_API_KEY
+        baseURL: !!js process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com'
+        headers: !!js "process.env.ANTHROPIC_CUSTOM_HEADER_KEY ? { [process.env.ANTHROPIC_CUSTOM_HEADER_KEY]: process.env.ANTHROPIC_CUSTOM_HEADER_VALUE || '' } : undefined"
+        models:
+          - id: claude-opus-4-7-thinking-medium
+            name: Claude Opus 4.7
+            contextWindow: 1000000
+          - id: claude-sonnet-4-6-thinking-medium
+            name: Claude Sonnet 4.6
+            contextWindow: 1000000
+          - id: claude-haiku-4-5-20251001
+            name: Claude Haiku 4.5
+            contextWindow: 200000
+
+      # 3a. OpenAI / GPT via API key
+      openai-exp:
+        displayName: OpenAI (GPT API)
+        api: openai-responses
+        apiKeyEnv: OPENAI_API_KEY
+        baseURL: !!js process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1'
+        models:
+          - id: gpt-5.4
+            name: GPT-5.4
+            contextWindow: 400000
+          - id: gpt-5-mini
+            name: GPT-5-mini
+            contextWindow: 400000
+
+      # 3b. OpenAI Codex via official `dsh web` OAuth sign-in (ChatGPT subscription!)
+      openai-codex: {}
+
+      # 4. Google / Gemini via GEMINI_API_KEY
+      google-exp:
+        displayName: Google (Gemini)
+        api: google-generative-ai
+        apiKeyEnv: GEMINI_API_KEY
+        baseURL: !!js process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta'
+        models:
+          - id: gemini-3.1-pro-preview
+            name: Gemini 3.1 Pro
+            contextWindow: 1000000
+          - id: gemini-3-flash-preview
+            name: Gemini 3 Flash
+            contextWindow: 1000000
+
+      # 5a. Moonshot / Kimi via MOONSHOT_API_KEY
+      kimi-exp:
+        displayName: Moonshot (Kimi API)
+        api: openai-completions
+        apiKeyEnv: MOONSHOT_API_KEY
+        baseURL: !!js process.env.MOONSHOT_BASE_URL || 'https://api.moonshot.cn/v1'
+        models:
+          - id: kimi-k2.5
+            name: Kimi K2.5
+            contextWindow: 262144
+          - id: kimi-k2-0905-preview
+            name: Kimi K2
+            contextWindow: 262144
+
+      # 5b. Kimi Coding Plan via KIMI_API_KEY (official pi-ai catalog route)
+      kimi-coding:
+        apiKeyEnv: KIMI_API_KEY
+
+      # 6a. Alibaba / Qwen via DashScope / OpenAI-compatible API key
+      qwen-exp:
+        displayName: Alibaba (Qwen API)
+        api: openai-completions
+        apiKeyEnv: QWEN_API_KEY
+        baseURL: !!js process.env.QWEN_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+        models:
+          - id: qwen3-coder-plus
+            name: Qwen3 Coder Plus
+            contextWindow: 262144
+          - id: qwen3-32b
+            name: Qwen3 32B
+            contextWindow: 131072
+
+      # 6b. Qwen Token Plan (CN) via QWEN_TOKEN_PLAN_CN_API_KEY
+      qwen-token-plan-cn:
+        apiKeyEnv: QWEN_TOKEN_PLAN_CN_API_KEY
+
+      # 6c. Local Qwen via Ollama (http://127.0.0.1:11434/v1, $0 local inference)
+      ollama-local:
+        displayName: Ollama Local (Qwen)
+        api: openai-completions
+        baseURL: !!js process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434/v1'
+        headers:
+          Authorization: Bearer ollama
+        models:
+          - id: qwen3.5:9b
+            name: Qwen3.5 9B (Local Ollama)
+            contextWindow: 131072
+          - id: qwen4:35b-a3b-nvfp4
+            name: Qwen4 35B-A3B NVFP4 (Local Ollama)
+            contextWindow: 262144
+          - id: qwen3.5:27b
+            name: Qwen3.5 27B (Local Ollama)
+            contextWindow: 131072
+          - id: qwen3-coder:30b
+            name: Qwen3 Coder 30B (Local Ollama)
+            contextWindow: 131072
+
+      # 6d. NYU HPC A100 Local vLLM OpenAI-compatible Server (http://127.0.0.1:8000/v1)
+      vllm-local:
+        displayName: vLLM Local (NYU HPC A100)
+        api: openai-completions
+        baseURL: !!js process.env.VLLM_BASE_URL || 'http://127.0.0.1:8000/v1'
+        headers:
+          Authorization: Bearer vllm
+        models:
+          - id: cpatonn/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit
+            name: Qwen3-Coder 30B-A3B AWQ (vLLM 1xA100)
+            contextWindow: 65536
+            maxTokens: 16384
+          - id: Qwen/Qwen3-32B-AWQ
+            name: Qwen3 32B AWQ (vLLM 1xA100)
+            contextWindow: 65536
+            maxTokens: 16384
+          - id: Qwen/Qwen3-14B-AWQ
+            name: Qwen3 14B AWQ (vLLM 1xA100)
+            contextWindow: 65536
+            maxTokens: 16384
+          - id: Qwen/Qwen2.5-Coder-32B-Instruct
+            name: Qwen2.5-Coder 32B (vLLM A100)
+            contextWindow: 32768
+          - id: Qwen/Qwen3-Coder-30B-A3B-Instruct
+            name: Qwen3-Coder 30B-A3B (vLLM A100)
+            contextWindow: 48000
+          - id: Qwen/Qwen3-32B
+            name: Qwen3 32B (vLLM A100)
+            contextWindow: 28000
+            maxTokens: 6144
+          - id: Qwen/Qwen3-14B
+            name: Qwen3 14B (vLLM A100)
+            contextWindow: 28000
+            maxTokens: 6144
+          - id: Qwen/Qwen3-8B
+            name: Qwen3 8B (vLLM A100)
+            contextWindow: 28000
+            maxTokens: 6144
+          - id: Qwen/Qwen2.5-Coder-7B-Instruct
+            name: Qwen2.5-Coder 7B (vLLM A100)
+            contextWindow: 32768
+
+      # Optional: Unified OpenRouter route (1 key can cover Claude + GPT + Gemini + Kimi + Qwen!)
+      openrouter:
+        apiKeyEnv: OPENROUTER_API_KEY

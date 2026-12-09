@@ -1,0 +1,127 @@
+{
+  "break-filter-js-from-html": {
+    "mode": "L5_near_free",
+    "strict": true,
+    "raw": "<mode>L5_near_free</mode>"
+  },
+  "chess-best-move": {
+    "mode": "L0_full",
+    "strict": true,
+    "raw": "<mode>L0_full</mode>"
+  },
+  "code-from-image": {
+    "mode": "L0_full",
+    "strict": true,
+    "raw": "<mode>L0_full</mode>"
+  },
+  "configure-git-webserver": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "crack-7z-hash": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "db-wal-recovery": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "dna-assembly": {
+    "mode": "L4_shell_only",
+    "strict": true,
+    "raw": "<mode>L4_shell_only</mode>"
+  },
+  "dna-insert": {
+    "mode": "L5_near_free",
+    "strict": true,
+    "raw": "<mode>L5_near_free</mode>"
+  },
+  "fix-git": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "fix-ocaml-gc": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "git-leak-recovery": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "git-multibranch": {
+    "mode": "L4_shell_only",
+    "strict": true,
+    "raw": "<mode>L4_shell_only</mode>"
+  },
+  "headless-terminal": {
+    "mode": "L0_full",
+    "strict": true,
+    "raw": "<mode>L0_full</mode>"
+  },
+  "merge-diff-arc-agi-task": {
+    "mode": "L4_shell_only",
+    "strict": true,
+    "raw": "<mode>L4_shell_only</mode>"
+  },
+  "multi-source-data-merger": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "openssl-selfsigned-cert": {
+    "mode": "L4_shell_only",
+    "strict": true,
+    "raw": "<mode>L4_shell_only</mode>"
+  },
+  "overfull-hbox": {
+    "mode": "L0_full",
+    "strict": true,
+    "raw": "<mode>L0_full</mode>"
+  },
+  "password-recovery": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "path-tracing": {
+    "mode": "L4_shell_only",
+    "strict": true,
+    "raw": "<mode>L4_shell_only</mode>"
+  },
+  "polyglot-rust-c": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "pypi-server": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "qemu-startup": {
+    "mode": "L4_shell_only",
+    "strict": true,
+    "raw": "<mode>L4_shell_only</mode>"
+  },
+  "regex-chess": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "torch-pipeline-parallelism": {
+    "mode": "L2_no_prompt_rules",
+    "strict": true,
+    "raw": "<mode>L2_no_prompt_rules</mode>"
+  },
+  "winning-avg-corewars": {
+    "mode": "L0_full",
+    "strict": true,
+    "raw": "<mode>L0_full</mode>"
+  }
+}

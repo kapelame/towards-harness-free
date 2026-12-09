@@ -1,0 +1,25 @@
+# Terminal-Bench 2.0 Stratified 20-Task Core Suite (tb2_core20)
+# 3 Easy + 11 Medium + 6 Hard across 8 domains (all text/code/systems; no image-only tasks)
+# Easy (3)
+fix-git
+cobol-modernization
+overfull-hbox
+# Medium (11)
+build-cython-ext
+sqlite-db-truncate
+break-filter-js-from-html
+openssl-selfsigned-cert
+sanitize-git-repo
+nginx-request-logging
+git-multibranch
+log-summary-date-ranges
+multi-source-data-merger
+db-wal-recovery
+large-scale-text-editing
+# Hard (6)
+bn-fit-modify
+cancel-async-tasks
+fix-code-vulnerability
+configure-git-webserver
+sparql-university
+write-compressor

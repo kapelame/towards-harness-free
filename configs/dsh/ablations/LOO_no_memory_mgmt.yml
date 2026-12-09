@@ -1,0 +1,13 @@
+# LOO: Remove ONLY Managed Memory / Context Compaction from L0
+- id: compaction-basic
+  disabled: true
+- id: command-compact
+  disabled: true
+- id: tool-result-pruner
+  disabled: true
+- id: spill-policy
+  disabled: true
+- id: session-checkpoint-policy
+  disabled: true
+- id: image-offload
+  disabled: true

@@ -1,0 +1,16 @@
+{
+  "run_name": "live_routed_pro_qwen3_4b_aagrpo",
+  "executor_model": "deepseek-v4-pro",
+  "n_tasks": 25,
+  "live_pass_rate_pct": 44.0,
+  "live_avg_tokens": 895462.8,
+  "live_total_cost_usd": 2.8052,
+  "live_avg_time_s": 372.7,
+  "router_overhead_ms_per_task": 0.0,
+  "mode_counts": {
+    "L0_full": 5,
+    "L2_no_prompt_rules": 13,
+    "L4_shell_only": 6,
+    "L5_near_free": 1
+  }
+}

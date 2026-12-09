@@ -1,0 +1,247 @@
+# ==============================================================================
+# Model Registry for "Towards Harness-Free"
+# 6 Model Families × 2 Capability Tiers (Flagship vs. Mid/Fast)
+# Edit model IDs or pricing to match your exact available endpoints.
+# ==============================================================================
+
+models:
+  # --- 1. DeepSeek ---
+  deepseek-v4-pro:
+    family: deepseek
+    tier: flagship
+    provider: deepseek-official
+    model_id: deepseek-v4-pro
+    context_window: 1000000
+    price_in_per_1m: 0.55
+    price_out_per_1m: 2.19
+
+  deepseek-v4-flash:
+    family: deepseek
+    tier: mid
+    provider: deepseek-official
+    model_id: deepseek-v4-flash
+    context_window: 1000000
+    price_in_per_1m: 0.14
+    price_out_per_1m: 0.56
+
+  deepseek-v4.1-flash:
+    family: deepseek
+    tier: mid
+    provider: deepseek-official
+    model_id: deepseek-flash
+    context_window: 1048576
+    price_in_per_1m: 0.14
+    price_out_per_1m: 0.56
+
+  # --- 2. Anthropic / Claude ---
+  claude-opus-4-7:
+    family: claude
+    tier: flagship
+    provider: anthropic-custom
+    model_id: claude-opus-4-7-thinking-medium
+    context_window: 1000000
+    price_in_per_1m: 15.0
+    price_out_per_1m: 75.0
+
+  claude-sonnet-4-6:
+    family: claude
+    tier: mid
+    provider: anthropic-custom
+    model_id: claude-sonnet-4-6-thinking-medium
+    context_window: 1000000
+    price_in_per_1m: 3.0
+    price_out_per_1m: 15.0
+
+  claude-haiku-4-5:
+    family: claude
+    tier: fast
+    provider: anthropic-custom
+    model_id: claude-haiku-4-5-20251001
+    context_window: 200000
+    price_in_per_1m: 1.0
+    price_out_per_1m: 5.0
+
+  # --- 3. OpenAI / GPT ---
+  gpt-flagship:
+    family: gpt
+    tier: flagship
+    provider: openai-exp
+    model_id: gpt-5.4
+    context_window: 400000
+    price_in_per_1m: 2.5
+    price_out_per_1m: 15.0
+
+  gpt-fast:
+    family: gpt
+    tier: fast
+    provider: openai-exp
+    model_id: gpt-5-mini
+    context_window: 400000
+    price_in_per_1m: 0.25
+    price_out_per_1m: 2.0
+
+  # --- 4. Google / Gemini ---
+  gemini-flagship:
+    family: gemini
+    tier: flagship
+    provider: google-exp
+    model_id: gemini-3.1-pro-preview
+    context_window: 1000000
+    price_in_per_1m: 2.0
+    price_out_per_1m: 12.0
+
+  gemini-fast:
+    family: gemini
+    tier: fast
+    provider: google-exp
+    model_id: gemini-3-flash-preview
+    context_window: 1000000
+    price_in_per_1m: 0.5
+    price_out_per_1m: 3.0
+
+  # --- 5. Moonshot / Kimi ---
+  kimi-flagship:
+    family: kimi
+    tier: flagship
+    provider: kimi-exp
+    model_id: kimi-k2.5
+    context_window: 262144
+    price_in_per_1m: 0.6
+    price_out_per_1m: 2.5
+
+  kimi-fast:
+    family: kimi
+    tier: mid
+    provider: kimi-exp
+    model_id: kimi-k2-0905-preview
+    context_window: 262144
+    price_in_per_1m: 0.4
+    price_out_per_1m: 1.6
+
+  # --- 6. Alibaba / Qwen ---
+  qwen-flagship:
+    family: qwen
+    tier: flagship
+    provider: qwen-exp
+    model_id: qwen3-coder-plus
+    context_window: 262144
+    price_in_per_1m: 0.8
+    price_out_per_1m: 3.2
+
+  qwen-mid:
+    family: qwen
+    tier: mid
+    provider: qwen-exp
+    model_id: qwen3-32b
+    context_window: 131072
+    price_in_per_1m: 0.2
+    price_out_per_1m: 0.8
+
+  qwen3.5-9b-local:
+    family: qwen
+    tier: small-local
+    provider: ollama-local
+    model_id: qwen3.5:9b
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen4-35b-a3b-local:
+    family: qwen
+    tier: mid-local
+    provider: ollama-local
+    model_id: qwen4:35b-a3b-nvfp4
+    context_window: 262144
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3.5-27b-local:
+    family: qwen
+    tier: mid-local
+    provider: ollama-local
+    model_id: qwen3.5:27b
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  # --- 7. NYU HPC A100 vLLM Local Models ($0 GPU-hour cluster) ---
+  qwen3-8b-vllm:
+    family: qwen
+    tier: small-local
+    provider: vllm-local
+    model_id: Qwen/Qwen3-8B
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3-14b-vllm:
+    family: qwen
+    tier: mid-local
+    provider: vllm-local
+    model_id: Qwen/Qwen3-14B
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen2.5-coder-7b-vllm:
+    family: qwen
+    tier: small-local
+    provider: vllm-local
+    model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3-coder-30b-vllm:
+    family: qwen
+    tier: flagship-local
+    provider: vllm-local
+    model_id: Qwen/Qwen3-Coder-30B-A3B-Instruct
+    context_window: 65536
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3-32b-vllm:
+    family: qwen
+    tier: mid-local
+    provider: vllm-local
+    model_id: Qwen/Qwen3-32B
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen2.5-coder-32b-vllm:
+    family: qwen
+    tier: mid-local
+    provider: vllm-local
+    model_id: Qwen/Qwen2.5-Coder-32B-Instruct
+    context_window: 131072
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3-coder-30b-awq:
+    family: qwen
+    tier: flagship-local
+    provider: vllm-local
+    model_id: cpatonn/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit
+    context_window: 65536
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3-32b-awq:
+    family: qwen
+    tier: flagship-local
+    provider: vllm-local
+    model_id: Qwen/Qwen3-32B-AWQ
+    context_window: 65536
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0
+
+  qwen3-14b-awq:
+    family: qwen
+    tier: mid-local
+    provider: vllm-local
+    model_id: Qwen/Qwen3-14B-AWQ
+    context_window: 65536
+    price_in_per_1m: 0.0
+    price_out_per_1m: 0.0

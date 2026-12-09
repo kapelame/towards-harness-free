@@ -1,0 +1,75 @@
+# ==============================================================================
+# L3 — Strip Orchestration + Prompt Rules + Managed Memory / Compaction
+# Adds to L2:
+#   - Disables automatic conversation summarization (compaction-basic)
+#   - Disables automatic oversized tool-result head/tail truncation (tool-result-pruner)
+#   - Disables automatic disk spill-over policy (spill-policy)
+#   - Disables image-offload and session checkpoint policy
+# ==============================================================================
+
+# --- From L1 (Orchestration) ---
+- id: subagent
+  disabled: true
+- id: agent-team
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: subagent-spawn-in-process
+  disabled: true
+- id: subagent-fork-in-process
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: goal
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: command-goal
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+
+# --- From L2 (Prompt Rules & Behavioral Guardrails) ---
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: You are a helpful assistant solving tasks in a local workspace.
+- id: agent-instructions
+  disabled: true
+- id: repeat-tool-reminder
+  disabled: true
+
+# --- L3 Additions (Memory & Context Management) ---
+- id: compaction-basic
+  disabled: true
+- id: command-compact
+  disabled: true
+- id: tool-result-pruner
+  disabled: true
+- id: spill-policy
+  disabled: true
+- id: session-checkpoint-policy
+  disabled: true
+- id: image-offload
+  disabled: true

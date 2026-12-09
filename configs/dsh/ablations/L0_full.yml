@@ -1,0 +1,10 @@
+# ==============================================================================
+# L0 — Full Harness Baseline (dsh Standard Headless)
+# All harness layers active:
+#   [x] Orchestration (subagent, agent-team, workflow, plan-mode, todo, goal, skills)
+#   [x] Prompt & Guardrails (harness identity, runtime context, AGENTS.md, repeat reminder)
+#   [x] Memory Management (compaction-basic, tool-result-pruner, spill-policy, checkpoint)
+#   [x] Specialized Tools (tool-fs, tool-fs-search, tool-jobs, tool-working-directory, tool-bash)
+#   [x] Execution Resilience (llm-retry, timeout-policy)
+# ==============================================================================
+[]
