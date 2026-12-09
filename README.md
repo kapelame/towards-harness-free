@@ -2,7 +2,7 @@
 
 Empirical study and RL routing framework investigating the capability boundary between foundation models and agent harnesses on the full **89/89 Terminal-Bench 2.0 (`terminal-bench@2.0`)** benchmark (**1,112 deduplicated ablation trials** across 5 foundation models + **50 live end-to-end routed DeepSeek executions** = **1,162 total runs**).
 
-- **Full NeurIPS-Style Paper (PDF)**: [`paper/towards_harness_free_paper.pdf`](paper/towards_harness_free_paper.pdf) ([Typst source](paper/towards_harness_free_paper.typ))
+- **Official NeurIPS LaTeX Paper (PDF & Source)**: [`paper/latex/main.pdf`](paper/latex/main.pdf) ([`main.tex`](paper/latex/main.tex), [`neurips_2025.sty`](paper/latex/neurips_2025.sty), [`references.bib`](paper/latex/references.bib) — Overleaf-ready!)
 - **Full Research Report (Markdown)**: [`FINAL_RESEARCH_REPORT.md`](FINAL_RESEARCH_REPORT.md)
 - **Full 1,112-Trial Statistical Breakdown**: [`runs/tb2_all89_deep_analysis.md`](runs/tb2_all89_deep_analysis.md)
 
@@ -16,6 +16,7 @@ Empirical study and RL routing framework investigating the capability boundary b
 4. **HarnessRouter (`SFT + Exact AA-GRPO`) Strict Pareto Dominance**: Across a strictly leak-free `54/10/25` task split (`N = 66` unseen pairs) and 5 router scales (`0.5B → 7B`), our champion **`Qwen3-4B SFT + Exact AA-GRPO`** achieves **66.7% pass rate** (`+7.6 pp` vs. `L0` & SFT, `+6.1 pp` vs. best static), **-20.4% tokens**, **-11.7% cost**, and **-16.7% wall-clock time**.
 5. **Real Live End-to-End DeepSeek Verification (Zero Simulation)**: Running Champion `Qwen3-4B AA-GRPO` live in front of `DeepSeek-V4-Pro` on 25 unseen test tasks delivers **strict live Pareto dominance on every metric**: **44.0% pass (`+4.0 pp`)**, **-15.6% tokens**, **-18.5% API cost**, and **-11.9% wall-clock time**.
 
+![HarnessRouter Architecture Pipeline](paper_figures/full89_final/fig0_architecture_pipeline.png)
 ![The Harness-Free Phase Transition](paper_figures/full89_final/fig1_phase_transition.png)
 ![Accuracy-Efficiency Pareto Frontier](paper_figures/full89_final/fig4_router_pareto.png)
 ![Router Scaling Law & Live End-to-End Verification](paper_figures/full89_final/fig5_router_scaling_and_live.png)

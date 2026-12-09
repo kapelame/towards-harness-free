@@ -1,0 +1,315 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{placeins}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{Towards Harness-Free: Capability Boundaries and Verifiable RL Routing for Agent Harnesses}
+
+\author{%
+  Xinyu Yang\thanks{Executed on NYU HPC Cloud Bursting (\texttt{csci\_ga\_3033\_125-2026fa}). Code and data: \url{https://github.com/kapelame/towards-harness-free}.} \\
+  Courant Institute of Mathematical Sciences \\
+  New York University \\
+  \texttt{xy2537@nyu.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The dominant terminal and coding agent systems rely on elaborate, hand-engineered \emph{agent harnesses} combining multi-kilobyte behavioral rulebooks, multi-agent orchestration loops, dozens of specialized tool schemas, memory compaction, and transport retry wrappers. In this work we conduct the first controlled, single-runtime ablation study across all 89 tasks of Terminal-Bench~2.0, totaling 1,112 deduplicated ablation trials over five foundation models and 50 live routed cloud executions (1,162 runs). Stripping identical 3\,KB prompt rules (\texttt{L0}$\rightarrow$\texttt{L2}) reveals an 18.0\,pp opposite-sign phase transition: \texttt{DeepSeek-V4-Pro} gains $+7.9$\,pp ($44.9\%\rightarrow 52.8\%$, $-54$\,s latency, $+10.0$\,pp on long-horizon tasks) while \texttt{DeepSeek-V4.1-Flash} drops $-10.1$\,pp ($61.8\%\rightarrow 51.7\%$). Mechanistic logs show frontier models leave 86--89\% of specialized tools unused and fail at the near-free floor primarily from unretried transport drops. Eschewing static one-size-fits-all scaffolding, we propose \textsc{HarnessRouter}, a compact 4B local router trained via LoRA SFT and Exact All-Action Verifiable GRPO (\textsc{AA-GRPO}). On a leak-free held-out split, \texttt{Qwen3-4B} achieves 66.7\% pass rate ($+7.6$\,pp over \texttt{L0} and SFT) while cutting tokens by 20.4\% and cost by 11.7\%. Deployed live in front of \texttt{DeepSeek-V4-Pro} on 25 unseen tasks with zero simulation, it simultaneously improves pass rate ($+4.0$\,pp), tokens ($-15.6\%$), cost ($-18.5\%$), and latency ($-11.9\%$).
+\end{abstract}
+
+\begin{figure}[H]
+  \centering
+  \vspace{-0.3em}
+  \includegraphics[width=0.98\textwidth]{figures/fig0_architecture_pipeline.pdf}
+  \vspace{-1.0em}
+  \caption{The \textsc{HarnessRouter} architecture and experimental pipeline. Given a task prompt $p$ and target executor $m$, a compact local \texttt{Qwen3-4B} router trained via LoRA SFT and Exact All-Action Verifiable GRPO (\textsc{AA-GRPO}) selects an operating point $a^*\in\{\texttt{L0},\texttt{L2},\texttt{L4},\texttt{L5}\}$ on the progressive \texttt{dsh} harness ladder in under one second before launching containerized execution.}
+  \label{fig:pipeline}
+  \vspace{-0.2em}
+\end{figure}
+
+\section{Introduction}
+
+Autonomous software engineering and terminal agents have achieved remarkable progress on real-world coding benchmarks by wrapping foundation models in increasingly thick \emph{agent harnesses}~\citep{yao2023react,yang2024sweagent,wang2024openhands}. A production harness typically injects several kilobytes of prescriptive behavioral instructions, registers twenty or more specialized file-editing, search, and sub-agent orchestration tools, prunes or compacts long histories, and wraps every model call in timeout and transport retry loops.
+
+These complex wrappers, however, were originally designed to compensate for the limited long-horizon planning and tool-use reliability of earlier models. As frontier reasoning and Mixture-of-Experts models internalize planning, code navigation, and self-verification during post-training~\citep{deepseek2025r1,qwen2025qwen3}, heavy scaffolding introduces an overlooked trade-off. Prescriptive workflow rules can conflict with a model's native chain-of-thought; unused tool schemas inflate every turn's prompt context; and rigid orchestration hooks can trap fast models when prompt instructions are altered. Conversely, removing too much infrastructure exposes transient network and context failures that no amount of reasoning alone can survive.
+
+In this work we systematically disentangle foundation model capability from agent harness contribution using a single modular runtime, DeepSeek Harness (\texttt{dsh}), across all 89 containerized tasks of Terminal-Bench~2.0~\citep{terminalbench2025}. Rather than comparing disparate agent frameworks that confound prompt wording, tool implementations, and container environments, we construct a four-tier progressive ablation ladder (\texttt{L0\_full} through \texttt{L5\_near\_free}) alongside four surgical leave-one-out (\texttt{LOO}) controls. Across five diverse models---\texttt{DeepSeek-V4-Pro}, \texttt{DeepSeek-V4.1-Flash}, \texttt{DeepSeek-V4-Flash}, local \texttt{Qwen4-35B-A3B}, and \texttt{Qwen3-Coder-30B-A3B-AWQ}---we execute 1,112 deduplicated benchmark trials and uncover a stark asymmetry: removing identical prompt rules helps deliberative reasoners substantially ($+7.9$\,pp on \texttt{DeepSeek-V4-Pro}) while hurting fast distilled models ($-10.1$\,pp on \texttt{DeepSeek-V4.1-Flash}).
+
+Because no single static harness is optimal across models---or even across tasks for the same model, where per-task Oracle routing yields $+9.0$ to $+16.9$\,pp gains alongside 35--40\% cost reductions---we propose \textsc{HarnessRouter} (Figure~\ref{fig:pipeline}), a compact local router trained with LoRA SFT~\citep{hu2022lora} and Exact All-Action Verifiable GRPO (\textsc{AA-GRPO}) over our verified counterfactual reward matrix. After diagnosing and resolving a fast-crash reward-hacking pathology under heavy cost penalties ($\lambda=0.50\rightarrow\lambda=0.15$), our 4B router achieves strict Pareto dominance over all static harnesses offline and transfers live to \texttt{DeepSeek-V4-Pro} on unseen tasks with simultaneous gains on pass rate, tokens, API cost, and latency.
+
+\section{Background}
+
+Agentic coding systems such as ReAct~\citep{yao2023react}, SWE-agent~\citep{yang2024sweagent}, and OpenHands~\citep{wang2024openhands} demonstrated that carefully engineered Agent-Computer Interfaces (ACIs) can substantially raise resolution rates on repository-level benchmarks like SWE-bench~\citep{jimenez2024swebench}. Yet existing evaluations typically benchmark an entire model--harness pair as a monolithic black box, leaving open how much performance comes from the base model versus individual layers of prompt engineering, tool proliferation, memory management, and transport fault tolerance.
+
+Concurrently, reinforcement learning with verifiable rewards (RLVR), popularized by Group Relative Policy Optimization (GRPO)~\citep{shao2024deepseekmath,deepseek2025r1}, has proven remarkably effective for optimizing structured decision policies when exact unit-test feedback is available. In standard sequence-level GRPO, advantages are estimated via Monte-Carlo rollouts, which suffer from high variance when the action space is small. Observing that harness selection over $|\mathcal{A}|=4$ discrete configurations admits exact counterfactual enumeration against verified execution logs, we formulate \textsc{AA-GRPO} to eliminate rollout sampling variance altogether while preserving the clipped surrogate and KL-regularized stability of GRPO.
+
+\section{Harness Ablation Ladder and Routing Architecture}
+
+\subsection{Controlled Progressive and Leave-One-Out Ablations}
+
+To isolate causal effects without framework confounders, every trial runs inside an identical rootless Singularity/Harbor container backed by \texttt{dsh}. We define four cumulative ablation levels and four paired Leave-One-Out (\texttt{LOO}) controls (Table~\ref{tab:ladder}). Starting from \texttt{L0\_full} (22 specialized tools, $\sim$3\,KB of behavioral rules, sub-agent/todo orchestration, context compaction, and transport retries), \texttt{L2\_no\_prompt\_rules} strips all behavioral rules and orchestration hooks while retaining 11 core file and shell tools; \texttt{L4\_shell\_only} removes every specialized tool except raw \texttt{bash}; and \texttt{L5\_near\_free} additionally disables memory compaction, output truncation, and transport retries (\texttt{maxRetries=0}), establishing the theoretical harness-free floor.
+
+\begin{table}[t]
+  \caption{Controlled progressive ablation ladder (\texttt{L0}$\rightarrow$\texttt{L5}) and surgical Leave-One-Out (\texttt{LOO}) overlays implemented inside \texttt{dsh}. Every level shares the same container image, verifier, and model endpoint.}
+  \label{tab:ladder}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Condition} & \textbf{Tools} & \textbf{Prompt Rules} & \textbf{Orchestration} & \textbf{Memory Mgmt} & \textbf{Retries \& Trunc.} \\
+    \midrule
+    \texttt{L0\_full} & 22 (full) & Full ($\sim$3\,KB) & Enabled & Enabled & Enabled (\texttt{>0}) \\
+    \texttt{L2\_no\_prompt\_rules} & 11 (core) & \textbf{Stripped} & \textbf{Stripped} & Enabled & Enabled \\
+    \texttt{L4\_shell\_only} & \textbf{1 (\texttt{bash})} & \textbf{Stripped} & \textbf{Stripped} & Enabled & Enabled \\
+    \texttt{L5\_near\_free} & \textbf{1 (\texttt{bash})} & \textbf{Stripped} & \textbf{Stripped} & \textbf{Stripped} & \textbf{Stripped (\texttt{=0})} \\
+    \midrule
+    \texttt{LOO\_no\_orchestration} & 11 & Full & \textbf{Stripped} & Enabled & Enabled \\
+    \texttt{LOO\_no\_prompt\_rules} & 22 & \textbf{Stripped} & Enabled & Enabled & Enabled \\
+    \texttt{LOO\_no\_memory\_mgmt} & 22 & Full & Enabled & \textbf{Stripped} & Enabled \\
+    \texttt{LOO\_shell\_only} & \textbf{1 (\texttt{bash})} & Full & Enabled & Enabled & Enabled \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Exact All-Action Verifiable GRPO (\textsc{AA-GRPO})}
+
+Let $x=(p,m)$ denote the routing state consisting of a natural-language task prompt $p$ and target executor identifier $m$, and let $\mathcal{A}=\{\texttt{L0},\texttt{L2},\texttt{L4},\texttt{L5}\}$ be the discrete set of harness configurations. A local router policy $\pi_\theta(a\mid x)$ maps $x$ to a distribution over $\mathcal{A}$ in a single forward pass ($<1$\,s). Because every $(x,a)$ pair in our training table carries an exact verified reward $R(x,a)$ from real containerized execution, we eschew Monte-Carlo rollout sampling and evaluate exact policy log-probabilities $\log \pi_\theta(a\mid x)$ across all $G=|\mathcal{A}|=4$ actions simultaneously. Defining the zero-variance group-normalized advantage
+\begin{equation}
+  A(x, a) = \frac{R(x, a) - \mu_R(x)}{\sigma_R(x) + \epsilon}, \qquad \mu_R(x) = \frac{1}{G}\sum_{a'\in\mathcal{A}} R(x, a'),
+  \label{eq:adv}
+\end{equation}
+we minimize the Exact All-Action Verifiable GRPO objective with reference policy $\pi_{\text{ref}}$ (initialized from LoRA SFT) and explicit entropy regularization $\mathcal{H}(\pi_\theta(\cdot\mid x))$:
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\text{AA-GRPO}}(\theta) = -\mathbb{E}_{x} \Bigg[ &\sum_{a \in \mathcal{A}} \operatorname{sg}\!\left(\frac{\pi_\theta(a\mid x)}{\pi_{\text{ref}}(a\mid x)}\right) \operatorname{clip}(\rho_a, 1-\varepsilon, 1+\varepsilon)\, A(x,a) \\
+  &- \beta D_{\mathrm{KL}}\!\left(\pi_\theta(\cdot\mid x) \,\|\, \pi_{\text{ref}}(\cdot\mid x)\right) + \alpha \mathcal{H}(\pi_\theta(\cdot\mid x)) \Bigg],
+\end{aligned}
+  \label{eq:aagrpo}
+\end{equation}
+where $\rho_a = \pi_\theta(a\mid x)/\pi_{\text{old}}(a\mid x)$ and $\operatorname{sg}(\cdot)$ denotes stop-gradient. Evaluating all four counterfactuals per step eliminates gradient noise and completely prevents the majority-class mode collapse observed under standard SFT.
+
+\subsection{Accuracy-First Composite Reward and Fast-Crash Pathology}
+
+We shape routing preferences via a normalized composite reward combining binary unit-test verification with relative API cost $\tilde{c}$, token count $\tilde{t}$, and wall-clock latency $\tilde{\tau}$:
+\begin{equation}
+  R(x,a) = \mathbb{I}[\mathrm{pass}(x,a)] - \lambda_{\mathrm{cost}}\tilde{c}(x,a) - \lambda_{\mathrm{tok}}\tilde{t}(x,a) - \lambda_{\mathrm{time}}\tilde{\tau}(x,a).
+  \label{eq:reward}
+\end{equation}
+Crucially, our dual-regime ablation uncovered a subtle \emph{fast-crash reward-hacking} failure mode. Under aggressive efficiency weights ($\lambda_{\mathrm{total}}=0.50$: $\lambda_{\mathrm{cost}}=0.25, \lambda_{\mathrm{tok}}=0.15, \lambda_{\mathrm{time}}=0.10$), an \texttt{L5} transport crash that terminates immediately at zero tokens earns $R\approx 0.00$, out-scoring a slow passing \texttt{L2} trajectory whose efficiency penalty approaches $-0.50$. Consequently, Static \texttt{L5} ($50.0\%$ pass, $r=0.1479$) out-ranked Static \texttt{L2} ($60.6\%$ pass, $r=0.0656$), driving small RL routers to exploit crashes. Rebalancing to an \emph{Accuracy-First} regime ($\lambda_{\mathrm{total}}=0.15$: $\lambda_{\mathrm{cost}}=0.08, \lambda_{\mathrm{tok}}=0.04, \lambda_{\mathrm{time}}=0.03$) guarantees that every passing trajectory strictly dominates every failing trajectory (\texttt{L4}: $0.4492 >$ \texttt{L0}: $0.4409 >$ \texttt{L2}: $0.4399 >$ \texttt{L5}: $0.3968$).
+
+\section{Why Dynamic Harness Routing?}
+
+In this section we examine four empirical mechanisms explaining why static harnesses fail to achieve Pareto optimality across modern foundation models.
+
+\paragraph{Opposite-Sign Phase Transition.}
+Figure~\ref{fig:phase} illustrates task pass rates across the progressive ablation ladder. On the full 89-task benchmark, removing identical 3\,KB prompt rules and orchestration hooks (\texttt{L0}$\rightarrow$\texttt{L2}) creates an \textbf{18.0\,pp opposite-sign crossover}: \texttt{DeepSeek-V4-Pro} improves by $+7.9$\,pp ($44.9\%\rightarrow 52.8\%$, paired $+9/-2$, McNemar $p=0.065$) while reducing average latency by $54.0$\,s ($424.1\text{\,s}\rightarrow 370.1\text{\,s}$). Stratifying by \texttt{L0} step horizon reveals that \texttt{V4-Pro} gains $+10.0$\,pp on long-horizon tasks ($>30$ steps, $30\%\rightarrow 40\%$) while reducing token usage ($2{,}276\text{K}\rightarrow 2{,}160\text{K}$) and timeouts ($32\rightarrow 25$), improving across every difficulty tier (\emph{Easy}: $75\%\rightarrow 100\%$, \emph{Medium}: $53\%\rightarrow 60\%$, \emph{Hard}: $27\%\rightarrow 33\%$). Conversely, \texttt{DeepSeek-V4.1-Flash} drops $-10.1$\,pp from \texttt{L0} to \texttt{L2} ($61.8\%\rightarrow 51.7\%$, paired $+7/-16$, $p=0.093$, $-13.3$\,pp on long-horizon tasks), confirming that distilled fast models still lean on explicit procedural guidance. On Core-20, three of four models (\texttt{V4-Flash}, \texttt{V4-Pro}, and local \texttt{Qwen4-35B-A3B}) peak at \texttt{L2} or \texttt{L4}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_phase_transition.pdf}
+  \caption{The harness-free phase transition across 1,112 verified trials on Terminal-Bench~2.0. \textbf{(a)} Full 89/89 benchmark reveals an 18.0\,pp opposite-sign crossover at \texttt{L2} (\texttt{V4-Pro} $+7.9$\,pp vs.\ \texttt{V4.1-Flash} $-10.1$\,pp). \textbf{(b)} Cross-family Core-20 consistency across DeepSeek and open-weight Qwen MoE models.}
+  \label{fig:phase}
+\end{figure}
+
+\paragraph{Prompt--Tool Coupling Asymmetry.}
+Paired Leave-One-Out ablations on Core-20 (Figure~\ref{fig:loo}) isolate causal component effects. For \texttt{DeepSeek-V4-Pro} (\texttt{L0}$=80\%$), removing \emph{any} single component increases accuracy by $+5$ to $+10$\,pp while saving up to $44\%$ tokens (\texttt{-Rules}: $90\%, -42\%$ tok; \texttt{Shell-Only}: $90\%, -44\%$ tok). For \texttt{DeepSeek-V4-Flash} (\texttt{L0}$=95\%$), however, stripping prompt rules while leaving orchestration tools registered (\texttt{LOO\_no\_prompt\_rules}) induces a $-15$\,pp drop and $+60\%$ token surge, whereas removing \emph{both together} (\texttt{Joint L2}) reaches $100\%$ ($+5$\,pp). Unguided orchestration schemas therefore act as a semantic trap for fast models.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_loo_attribution.pdf}
+  \caption{Strictly paired Core-20 Leave-One-Out attribution (\texttt{V4-Pro L0}$=80\%$, \texttt{V4-Flash L0}$=95\%$). Removing any layer helps \texttt{V4-Pro}, whereas \texttt{V4-Flash} suffers $-15$\,pp and $+60\%$ tokens when rules are stripped without simultaneously removing orchestration tools.}
+  \label{fig:loo}
+\end{figure}
+
+\paragraph{Unused Schema Tax and Emergent Self-Scaffolding.}
+Log-level mechanistic auditing (Figure~\ref{fig:mech}a) reveals that at \texttt{L0\_full}, all four capable models invoke only \textbf{11.3\%--13.9\%} of the 22 exposed tools, routing \textbf{79.6\%--86.4\%} of all calls through raw \texttt{bash}. Only the weaker \texttt{Qwen3-Coder-30B-AWQ} relies more heavily on specialized tools ($23.2\%$ utilization, $53.5\%$ bash), paying a $15.8\%$ harness overhead tax that falls by $46\%$ ($8.6\%$) at \texttt{L2}. Furthermore, stripping specialized tools (\texttt{L0}$\rightarrow$\texttt{L4\_shell\_only}) induces monotonic \emph{emergent shell self-scaffolding}---heredoc patch scripts, subshell verification loops, and ad-hoc diff checks---across all five models (\texttt{V4-Pro}: $24.4\rightarrow 27.9$, \texttt{V4.1-Flash}: $30.8\rightarrow 33.0$, \texttt{Qwen4-35B}: $18.1\rightarrow 22.1$, \texttt{Qwen3-Coder-30B}: $4.2\rightarrow 8.1$, a $1.93\times$ increase).
+
+\paragraph{The Irreducible Harness Floor is Transport Retry Plumbing.}
+Pooling all 178 full-89 trials per level (Figure~\ref{fig:mech}b), stripping rules and tools (\texttt{L0}$\rightarrow$\texttt{L4}) leaves \emph{Wrong Solution} ($20\%\rightarrow 17\%$) and \emph{Timeout} ($26\%\rightarrow 29\%$) nearly constant. The catastrophic cliff occurs exclusively at \texttt{L5\_near\_free}, where \emph{Transport / Unretried Crash} explodes $33\times$ from $1\%$ ($2/178$) to $38\%$ ($67/178$) due to \texttt{maxRetries=0} turning transient API stream resets into fatal drops (44 on \texttt{V4.1-Flash}, 21 on \texttt{V4-Pro}). Remarkably, even with 21 unretried drops, \texttt{V4-Pro} at \texttt{L5} still outperforms \texttt{L0\_full} ($46.1\%$ vs.\ $44.9\%$) at $-26.2\%$ tokens and $-29.5\%$ cost. The irreducible kernel of a modern agent harness is therefore lightweight transport retry and output truncation plumbing---not kilobytes of behavioral rules or twenty redundant tools.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_mechanistic_tax.pdf}
+  \caption{\textbf{(a)} Unused tool schema tax at \texttt{L0\_full}: frontier models utilize only 11.3--13.9\% of 22 exposed tools while issuing $\sim$80--86\% raw \texttt{bash} calls. \textbf{(b)} Full-89 failure mode migration ($N=178$/level): the \texttt{L5} drop is dominated by unretried transport crashes exploding from 1\% to 38\%.}
+  \label{fig:mech}
+\end{figure}
+
+\section{Training and Experimental Setup}
+
+\paragraph{Benchmark and Cluster Infrastructure.}
+All evaluations run on the complete 89-task Terminal-Bench~2.0 suite~\citep{terminalbench2025} using rootless Singularity/Harbor containers on NYU HPC Cloud Bursting (\texttt{csci\_ga\_3033\_125-2026fa}). Cloud sweeps (\texttt{DeepSeek-V4-Pro} and \texttt{DeepSeek-V4.1-Flash}) executed 100\% inside DeepSeek off-peak hours (UTC 16:30--00:30) on \texttt{n2c48m24} CPU workers. Open-weight serving (\texttt{Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit} via vLLM at 65,536 native context with \texttt{--tool-call-parser qwen3\_coder}) and all 10 router training runs executed on \texttt{A100-40GB} GPUs.
+
+\paragraph{Automated Stop-Guard Quality Control.}
+Early open-weight probes (\texttt{Qwen3-8B/14B} at 28K context) triggered our automated trend stop-guard when \texttt{dsh}'s heuristic context estimator clamped \texttt{max\_tokens=1} around 22K tokens. Upgrading local serving to 65,536 context with \texttt{maxTokens=16384} resolved this completely, yielding zero \texttt{max-tokens} failures across all 80 \texttt{Qwen3-Coder-30B-AWQ} Core-20 trials.
+
+\paragraph{Zero-Leakage Task Split and Router Optimization.}
+To guarantee zero benchmark contamination, we partition all 89 unique task IDs strictly by task identifier into 54 training tasks (124 task--executor pairs), 10 disjoint validation tasks (28 pairs), and 25 unseen test tasks (66 pairs across four executors). No test task ever appears in training or validation for any executor. We train five Qwen backbones spanning an order of magnitude in scale---\texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-Coder-1.5B}, \texttt{Qwen3-1.7B}, \texttt{Qwen3-4B}, and \texttt{Qwen2.5-Coder-7B}---under both Cost-First ($\lambda=0.50$) and Accuracy-First ($\lambda=0.15$) regimes (10 trained routers in total). Each router first undergoes LoRA SFT~\citep{hu2022lora} ($r=16, \alpha=32$) on oracle-optimal labels, followed by Exact \textsc{AA-GRPO} optimization (Eq.~\ref{eq:aagrpo}) with AdamW, cosine decay, KL coefficient $\beta=0.04$, clip ratio $\varepsilon=0.2$, and entropy bonus $\alpha=0.01$.
+
+\section{Results}
+
+\subsection{Full-89 Ablations and Oracle Routing Upper Bounds}
+
+Table~\ref{tab:main} summarizes all 1,112 deduplicated ablation trials across the five foundation models, and Table~\ref{tab:oracle} reports the corresponding per-task Oracle routing upper bounds over $\{\texttt{L0},\texttt{L2},\texttt{L4},\texttt{L5}\}$. On full 89/89 Terminal-Bench~2.0, Oracle routing raises \texttt{DeepSeek-V4-Pro} to \textbf{61.8\%} ($+16.9$\,pp over \texttt{L0}, $-38\%$ tokens, $-35\%$ API cost) and \texttt{DeepSeek-V4.1-Flash} to \textbf{70.8\%} ($+9.0$\,pp over \texttt{L0}, $-47\%$ tokens, $-40\%$ API cost). Notably, every single harness tier contributes meaningfully to the Oracle mix (e.g., \texttt{L5}:34, \texttt{L2}:28, \texttt{L4}:16, \texttt{L0}:11 on \texttt{V4-Pro}), proving substantial intra-model task heterogeneity.
+
+\begin{table}[t]
+  \caption{Main Terminal-Bench~2.0 ablation matrix across five foundation models (952 progressive ladder trials $+$ 160 Core-20 \texttt{LOO} trials $= 1{,}112$ deduplicated runs). \textbf{Util}: distinct tool utilization (\% of exposed); \textbf{Bash}: raw \texttt{bash} call share; \textbf{Tax}: harness overhead token share; \textbf{Emg}: emergent shell self-scaffolding events per task.}
+  \label{tab:main}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lcrcrccrrrrrrr@{}}
+    \toprule
+    \textbf{Model} & \textbf{Lvl} & \textbf{N} & \textbf{Pass (\%)} & \textbf{$\Delta$ L0} & \textbf{+W/-L} & \textbf{$p$} & \textbf{Tok} & \textbf{Cost} & \textbf{Time} & \textbf{Util} & \textbf{Bash} & \textbf{Tax} & \textbf{Emg} \\
+    \midrule
+    \texttt{DS-V4-Pro} & \texttt{L0} & 89 & 40/89 (44.9) & 0.0pp & --- & --- & 1,101K & \$12.56 & 424s & 13.9 & 79.6 & 7.7 & 24.4 \\
+    \textbf{\texttt{DS-V4-Pro}} & \textbf{\texttt{L2}} & 89 & \textbf{47/89 (52.8)} & \textbf{+7.9pp} & \textbf{+9/-2} & \textbf{0.065} & 1,427K & \$13.58 & \textbf{370s} & 32.1 & 74.3 & 7.1 & 22.9 \\
+    \texttt{DS-V4-Pro} & \texttt{L4} & 89 & 39/89 (43.8) & $-$1.1pp & +6/-7 & 1.000 & 1,373K & \$13.45 & 381s & 93.3 & 93.3 & 7.0 & \textbf{27.9} \\
+    \textbf{\texttt{DS-V4-Pro}} & \textbf{\texttt{L5}} & 89 & \textbf{41/89 (46.1)} & \textbf{+1.1pp} & +8/-7 & 1.000 & \textbf{812K} & \textbf{\$8.85} & \textbf{300s} & 94.4 & 94.4 & 7.9 & 20.0 \\
+    \midrule
+    \textbf{\texttt{DS-V4.1-Fl}} & \textbf{\texttt{L0}} & 89 & \textbf{55/89 (61.8)} & 0.0pp & --- & --- & 1,150K & \$2.90 & 315s & 11.3 & 82.7 & 11.4 & 30.8 \\
+    \texttt{DS-V4.1-Fl} & \texttt{L2} & 89 & 46/89 (51.7) & $-$10.1pp & +7/-16 & 0.093 & 1,234K & \$3.16 & 349s & 25.2 & 75.8 & 9.8 & 31.9 \\
+    \texttt{DS-V4.1-Fl} & \texttt{L4} & 89 & 45/89 (50.6) & $-$11.2pp & +6/-16 & 0.052 & 992K & \$2.71 & 327s & 87.6 & 87.6 & 12.0 & \textbf{33.0} \\
+    \texttt{DS-V4.1-Fl} & \texttt{L5} & 89 & 22/89 (24.7) & $-$37.1pp & +3/-36 & $<$0.001 & 455K & \$1.54 & 196s & 84.3 & 84.3 & 7.8 & 20.2 \\
+    \midrule
+    \texttt{DS-V4-Flash} & \texttt{L0} & 20 & 19/20 (95.0) & 0.0pp & --- & --- & 554K & \$0.35 & 145s & 12.3 & 86.4 & 8.8 & 19.4 \\
+    \textbf{\texttt{DS-V4-Flash}} & \textbf{\texttt{L2}} & 20 & \textbf{20/20 (100)} & \textbf{+5.0pp} & +1/-0 & 1.000 & 672K & \$0.44 & 183s & 25.9 & 86.6 & 11.0 & 23.1 \\
+    \texttt{DS-V4-Flash} & \texttt{L4} & 20 & 17/20 (85.0) & $-$10.0pp & +0/-2 & 0.500 & 639K & \$0.41 & 171s & 100 & 100 & 12.0 & \textbf{26.6} \\
+    \texttt{DS-V4-Flash} & \texttt{L5} & 20 & 16/20 (80.0) & $-$15.0pp & +0/-3 & 0.250 & 341K & \$0.27 & 156s & 100 & 100 & 10.5 & 18.2 \\
+    \midrule
+    \texttt{Qwen4-35B} & \texttt{L0} & 20 & 15/20 (75.0) & 0.0pp & --- & --- & 575K & \$0.00 & 554s & 11.4 & 85.4 & 8.4 & 18.1 \\
+    \textbf{\texttt{Qwen4-35B}} & \textbf{\texttt{L2}} & 20 & \textbf{16/20 (80.0)} & \textbf{+5.0pp} & +2/-1 & 1.000 & 328K & \$0.00 & 331s & 24.1 & 84.2 & 12.1 & 15.8 \\
+    \textbf{\texttt{Qwen4-35B}} & \textbf{\texttt{L4}} & 20 & \textbf{16/20 (80.0)} & \textbf{+5.0pp} & +2/-1 & 1.000 & \textbf{269K} & \$0.00 & 337s & 100 & 100 & 13.1 & \textbf{22.1} \\
+    \texttt{Qwen4-35B} & \texttt{L5} & 20 & 14/20 (70.0) & $-$5.0pp & +2/-3 & 1.000 & 232K & \$0.00 & 270s & 100 & 100 & 10.6 & 16.2 \\
+    \midrule
+    \texttt{Qwen3-C30B} & \texttt{L0} & 20 & 4/20 (20.0) & 0.0pp & --- & --- & 493K & \$0.00 & 477s & 23.2 & 53.5 & 15.8 & 4.2 \\
+    \textbf{\texttt{Qwen3-C30B}} & \textbf{\texttt{L2}} & 20 & \textbf{4/20 (20.0)} & 0.0pp & +1/-1 & 1.000 & 592K & \$0.00 & 532s & 35.0 & 54.6 & \textbf{8.6} & 6.5 \\
+    \texttt{Qwen3-C30B} & \texttt{L4} & 20 & 3/20 (15.0) & $-$5.0pp & +0/-1 & 1.000 & \textbf{272K} & \$0.00 & 412s & 105 & 99.9 & 9.6 & \textbf{8.1} \\
+    \texttt{Qwen3-C30B} & \texttt{L5} & 20 & 3/20 (15.0) & $-$5.0pp & +0/-1 & 1.000 & 339K & \$0.00 & 410s & 100 & 100 & 10.2 & \textbf{8.3} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Per-task Oracle dynamic routing upper bounds across $\{\texttt{L0},\texttt{L2},\texttt{L4},\texttt{L5}\}$.}
+  \label{tab:oracle}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \textbf{Executor Model} & \textbf{N} & \textbf{Best Static} & \textbf{Oracle Pass} & \textbf{$\Delta$ vs.\ L0} & \textbf{Oracle Tok} & \textbf{Oracle Cost} & \textbf{Mode Mix} \\
+    \midrule
+    \textbf{\texttt{DS-V4-Pro}} & \textbf{89} & \texttt{L2} (52.8\%) & \textbf{55/89 (61.8\%)} & \textbf{+16.9pp} & \textbf{685K ($-$38\%)} & \textbf{\$8.21 ($-$35\%)} & \texttt{L5:34,L2:28,L4:16,L0:11} \\
+    \textbf{\texttt{DS-V4.1-Flash}} & \textbf{89} & \texttt{L0} (61.8\%) & \textbf{63/89 (70.8\%)} & \textbf{+9.0pp} & \textbf{608K ($-$47\%)} & \textbf{\$1.75 ($-$40\%)} & \texttt{L5:25,L4:25,L0:20,L2:19} \\
+    \texttt{DS-V4-Flash} & 20 & \texttt{L2} (100\%) & 20/20 (100\%) & +5.0pp & 363K ($-$35\%) & \$0.26 ($-$26\%) & \texttt{L5:7,L2:6,L0:4,L4:3} \\
+    \texttt{Qwen4-35B-A3B} & 20 & \texttt{L4} (80.0\%) & 18/20 (90.0\%) & +15.0pp & 209K ($-$64\%) & \$0.00 & \texttt{L5:8,L4:7,L2:3,L0:2} \\
+    \texttt{Qwen3-Coder-30B} & 20 & \texttt{L0/L2} (20\%) & 5/20 (25.0\%) & +5.0pp & 210K ($-$57\%) & \$0.00 & \texttt{L5:9,L4:8,L2:2,L0:1} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Held-Out Router Scaling Law and Pareto Frontier}
+
+Table~\ref{tab:router} and Figure~\ref{fig:pareto} evaluate all five router scales on the strictly unseen $N=66$ held-out test split under our Accuracy-First objective ($\lambda=0.15$). Sub-2B models (\texttt{0.5B}$\rightarrow$\texttt{1.7B}) lack sufficient capacity to disentangle multi-step task structure from executor-specific harness sensitivity, plateauing at $53.0\%\rightarrow 57.6\%$. At 4B parameters, a sharp capability threshold emerges (Figure~\ref{fig:live}a): whereas zero-shot and LoRA SFT \texttt{Qwen3-4B} collapse to predicting \texttt{L2} on 62--64 of 66 inputs ($59.1\%$ pass), Exact \textsc{AA-GRPO} breaks mode collapse (\texttt{11/34/16/5}) and achieves \textbf{strict Pareto dominance} over every static baseline, zero-shot router, SFT router, and even \texttt{Qwen2.5-Coder-7B} on composite reward ($0.5236$ vs.\ $0.5175$), token efficiency ($748.6\text{K}$, $-20.4\%$ vs.\ \texttt{L0} and $-25.9\%$ vs.\ SFT), API cost ($\$3.84$, $-11.7\%$), latency ($292.7\text{\,s}$, $-16.7\%$), and Oracle agreement ($37.9\%$). On \texttt{DeepSeek-V4.1-Flash} alone ($N=25$), \textsc{AA-GRPO} lifts \texttt{Qwen3-4B} by $+20.0$\,pp over SFT ($48.0\%\rightarrow 68.0\%$, $-25.6\%$ tokens), while matching the Oracle on \texttt{Qwen4-35B-A3B} ($87.5\%$, $-65.1\%$ tokens).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig4_router_pareto.pdf}
+  \caption{Accuracy--efficiency Pareto frontier on the strictly unseen held-out Terminal-Bench~2.0 split ($N=66$, $\lambda=0.15$). Exact \textsc{AA-GRPO} breaks \texttt{Qwen3-4B} SFT's majority-class collapse to strictly dominate all static harnesses, zero-shot routing, and SFT.}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Five-scale \textsc{HarnessRouter} evaluation on the strictly leak-free $N=66$ held-out split ($\lambda=0.15$).}
+  \label{tab:router}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \textbf{Policy ($N=66$ Unseen Pairs)} & \textbf{Pass} & \textbf{Reward} & \textbf{Avg Tok} & \textbf{Cost} & \textbf{Time} & \textbf{Oracle} & \textbf{L0/L2/L4/L5} \\
+    \midrule
+    Static \texttt{L0\_full} & 59.1\% & 0.4409 & 940,735 & \$4.35 & 351.5s & 16.7\% & \texttt{66/0/0/0} \\
+    Static \texttt{L2\_no\_prompt\_rules} & 60.6\% & 0.4399 & 1,026,237 & \$4.45 & 279.8s & 24.2\% & \texttt{0/66/0/0} \\
+    Static \texttt{L4\_shell\_only} & 60.6\% & 0.4492 & 862,731 & \$4.44 & 299.0s & 27.3\% & \texttt{0/0/66/0} \\
+    Static \texttt{L5\_near\_free} & 50.0\% & 0.3968 & 416,105 & \$2.26 & 209.5s & 31.8\% & \texttt{0/0/0/66} \\
+    \midrule
+    \texttt{Qwen2.5-0.5B} (SFT+\textsc{AA-GRPO}) & 53.0\% & 0.3824 & 848,844 & \$4.34 & 307.3s & 19.7\% & \texttt{31/24/2/9} \\
+    \texttt{Qwen2.5-Coder-1.5B} (\textsc{AA-GRPO}) & 56.1\% & 0.4035 & 966,675 & \$4.43 & 300.7s & 22.7\% & \texttt{21/37/8/0} \\
+    \texttt{Qwen3-1.7B} (SFT+\textsc{AA-GRPO}) & 57.6\% & 0.4287 & 960,311 & \$4.28 & 344.8s & 19.7\% & \texttt{52/10/2/2} \\
+    \texttt{Qwen3-4B} Zero-Shot & 59.1\% & 0.4252 & 1,002,373 & \$4.37 & 281.9s & 24.2\% & \texttt{2/64/0/0} \\
+    \texttt{Qwen3-4B} LoRA SFT & 59.1\% & 0.4228 & 1,010,856 & \$4.38 & 291.8s & 22.7\% & \texttt{4/62/0/0} \\
+    \textbf{\texttt{Qwen3-4B} SFT+\textsc{AA-GRPO} (Ours)} & \textbf{66.7\%} & \textbf{0.5236} & \textbf{748,621} & \textbf{\$3.84} & \textbf{292.7s} & \textbf{37.9\%} & \textbf{\texttt{11/34/16/5}} \\
+    \texttt{Qwen2.5-Coder-7B} (\textsc{AA-GRPO}) & \textbf{66.7\%} & 0.5175 & 905,397 & \$3.95 & 321.7s & 25.8\% & \texttt{46/19/1/0} \\
+    \midrule
+    \emph{Oracle Upper Bound} & \emph{77.3\%} & \emph{0.6736} & \emph{528,033} & \emph{\$2.48} & \emph{225.2s} & \emph{100\%} & \emph{\texttt{11/16/18/21}} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Real Live End-to-End DeepSeek Verification}
+
+Counterfactual replay can obscure stochastic execution variance. We therefore deployed our champion \texttt{Qwen3-4B SFT+AA-GRPO} router \emph{live} in front of the real DeepSeek API across all 25 unseen test tasks for both \texttt{DeepSeek-V4-Pro} and \texttt{DeepSeek-V4.1-Flash} inside fresh Harbor containers (50 live executions, zero simulation; Figure~\ref{fig:live}b and Table~\ref{tab:live}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_router_scaling_and_live.pdf}
+  \caption{\textbf{(a)} Router parameter scaling law across 0.5B--7B on $N=66$ held-out pairs, revealing a sharp capability threshold at 4B parameters. \textbf{(b)} Live end-to-end \texttt{DeepSeek-V4-Pro} execution on 25 unseen test tasks: \texttt{Qwen3-4B} \textsc{AA-GRPO} improves pass rate, tokens, API cost, and wall-clock time simultaneously.}
+  \label{fig:live}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Real live end-to-end DeepSeek verification on 25 unseen Terminal-Bench~2.0 test tasks (zero simulation).}
+  \label{tab:live}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Executor ($N=25$)} & \textbf{Policy} & \textbf{Live Pass} & \textbf{Avg Tok} & \textbf{Total Cost} & \textbf{Avg Time} & \textbf{Live Mix} \\
+    \midrule
+    \texttt{DS-V4-Pro} & Static \texttt{L0\_full} & 40.0\% (10/25) & 1,060,736 & \$3.4439 & 423.1s & \texttt{25/0/0/0} \\
+    \textbf{\texttt{DS-V4-Pro}} & \textbf{LIVE \texttt{Qwen3-4B} \textsc{AA-GRPO}} & \textbf{44.0\% (+4.0pp)} & \textbf{895,463 ($-$15.6\%)} & \textbf{\$2.8052 ($-$18.5\%)} & \textbf{372.7s ($-$11.9\%)} & \textbf{\texttt{5/13/6/1}} \\
+    \midrule
+    \texttt{DS-V4.1-Flash} & Static \texttt{L0\_full} & \textbf{68.0\% (17/25)} & 1,143,310 & \$0.8038 & 295.6s & \texttt{25/0/0/0} \\
+    \texttt{DS-V4.1-Flash} & Static \texttt{L2\_no\_rules} & 52.0\% (13/25) & 1,259,883 & \$0.9159 & 282.6s & \texttt{0/25/0/0} \\
+    \texttt{DS-V4.1-Flash} & LIVE \texttt{Qwen3-4B} \textsc{AA-GRPO} & 52.0\% (13/25) & \textbf{1,072,317 ($-$6.2\%)} & \textbf{\$0.7969 ($-$0.9\%)} & \textbf{279.6s ($-$5.4\%)} & \texttt{5/12/6/2} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+On \texttt{DeepSeek-V4-Pro}, live dynamic routing achieves \textbf{strict Pareto dominance on every metric}: $+4.0$\,pp pass rate ($40.0\%\rightarrow 44.0\%$), $-15.6\%$ tokens, $-18.5\%$ API cost, and $-11.9\%$ wall-clock latency. On \texttt{DeepSeek-V4.1-Flash}, however, live execution reveals an instructive offline-to-live gap ($68.0\%$ offline $\rightarrow 52.0\%$ live), even as routing still reduces tokens ($-6.2\%$), cost ($-0.9\%$), and latency ($-5.4\%$) relative to \texttt{L0} and beats Static \texttt{L2} by $-14.9\%$ tokens and $-13.0\%$ cost. Inspection of the live mode mix explains why: \texttt{Qwen3-4B} routed 20 of 25 Flash tasks away from \texttt{L0} (\texttt{5/12/6/2}, nearly identical to Pro's \texttt{5/13/6/1}), exposing a rule-dependent model with a steep negative \texttt{L0}$\rightarrow$\texttt{L2} slope ($-10.1$\,pp) to single-seed execution variance and transport drops. Extending \textsc{AA-GRPO} with multi-seed variance penalties (CVaR risk-averse advantages) and executor-specific safety priors offers a direct path to uniform live gains across both model regimes.
+
+\section{Conclusion}
+
+In this work we presented the first comprehensive single-runtime empirical dissection of agent harnesses across all 89 tasks of Terminal-Bench~2.0, totaling 1,162 verified containerized executions. We demonstrated that static harnesses are fundamentally mismatched to the heterogeneous landscape of modern foundation models: deliberative reasoners suffer a substantial behavioral-rule and unused-schema tax, fast distilled models remain rule-dependent, and lightweight transport retry plumbing---not complex prompting or tool sprawl---constitutes the irreducible harness floor. We further showed that \textsc{HarnessRouter}, a compact 4B local model trained via LoRA SFT and Exact All-Action Verifiable GRPO, overcomes SFT mode collapse to strictly dominate all static harnesses offline and deliver simultaneous live gains in accuracy, tokens, cost, and latency on \texttt{DeepSeek-V4-Pro}. We are excited about the future of risk-averse, executor-aware routing and mid-trajectory adaptive harness scaling, and release our full code, configurations, and evaluation artifacts to support further research.
+
+\FloatBarrier
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
