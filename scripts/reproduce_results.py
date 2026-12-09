@@ -39,15 +39,15 @@ def verify_router_table() -> None:
         ("sft", "Qwen3-4B LoRA SFT"),
     ]:
         r = champ_rows[k]
-        print(f"{label:<30} {r['pass_rate_pct']:6.1f}% {r['avg_reward']:8.4f} {r['avg_tokens']:10,.0f} {r['total_cost_usd']:8.2f} {r['avg_time_s']:8.1f} {r['oracle_match_pct']:7.1f}%")
+        print(f"{label:<30} {r['pass_rate_pct']:6.1f}% {r['avg_reward']:8.4f} {r['avg_tokens']:10,.0f} {r['total_cost_usd']:8.2f} {r['avg_exec_time_s']:8.1f} {r['oracle_match_pct']:7.1f}%")
 
     for label, d in models:
         ev = json.loads((ROOT / "router_exp" / d / "router_eval.json").read_text())
         r = {x["key"]: x for x in ev["rows"]}["sft_grpo_rl"]
-        print(f"{label + ' AA-GRPO':<30} {r['pass_rate_pct']:6.1f}% {r['avg_reward']:8.4f} {r['avg_tokens']:10,.0f} {r['total_cost_usd']:8.2f} {r['avg_time_s']:8.1f} {r['oracle_match_pct']:7.1f}%")
+        print(f"{label + ' AA-GRPO':<30} {r['pass_rate_pct']:6.1f}% {r['avg_reward']:8.4f} {r['avg_tokens']:10,.0f} {r['total_cost_usd']:8.2f} {r['avg_exec_time_s']:8.1f} {r['oracle_match_pct']:7.1f}%")
 
     r_ora = champ_rows["oracle"]
-    print(f"{'Oracle Upper Bound':<30} {r_ora['pass_rate_pct']:6.1f}% {r_ora['avg_reward']:8.4f} {r_ora['avg_tokens']:10,.0f} {r_ora['total_cost_usd']:8.2f} {r_ora['avg_time_s']:8.1f} {r_ora['oracle_match_pct']:7.1f}%")
+    print(f"{'Oracle Upper Bound':<30} {r_ora['pass_rate_pct']:6.1f}% {r_ora['avg_reward']:8.4f} {r_ora['avg_tokens']:10,.0f} {r_ora['total_cost_usd']:8.2f} {r_ora['avg_exec_time_s']:8.1f} {r_ora['oracle_match_pct']:7.1f}%")
 
     # Assert exact champion headline metrics
     rl = champ_rows["sft_grpo_rl"]
